@@ -46,3 +46,40 @@ def experiment():
     run("logistic",make_pipeline(SimpleImputer(),StandardScaler(),LogisticRegression(max_iter=300)))
     run("forest",make_pipeline(SimpleImputer(),RandomForestClassifier(n_estimators=60,max_depth=11,min_samples_leaf=15,n_jobs=2,random_state=42)))
     run("history",tree())
+    from xgboost import XGBClassifier
+    from catboost import CatBoostClassifier
+    import optuna
+    run("xgboost",XGBClassifier(n_estimators=120,max_depth=5,learning_rate=.08,n_jobs=2,random_state=42))
+    run("catboost",CatBoostClassifier(iterations=140,depth=6,thread_count=2,verbose=False,random_seed=42))
+    study=optuna.create_study(direction="maximize",sampler=optuna.samplers.TPESampler(seed=42,n_startup_trials=3))
+    def objective(trial):
+        opts=dict(num_leaves=trial.suggest_int("num_leaves",8,36),learning_rate=trial.suggest_float("learning_rate",.025,.10),n_estimators=trial.suggest_int("n_estimators",90,200),min_child_samples=trial.suggest_int("min_child_samples",30,140))
+        folds=[]
+        for j,k in StratifiedKFold(3,shuffle=True,random_state=42).split(a,y[a]):
+            m=tree(**opts).fit(X[a[j]],y[a[j]])
+            folds.append(metrics(y[a[k]],m.predict_proba(X[a[k]])[:,1])["auc"])
+        return np.mean(folds)
+    study.optimize(objective,n_trials=6)
+    report["trials"]=[dict(auc=r.value,params=r.params) for r in study.trials]
+    model=run("tuned",tree(**study.best_params))
+    report["validation"]["blend"]=metrics(y[v],np.mean([scores[k] for k in ["tuned","catboost","xgboost"]],axis=0))
+    raw=lambda idx:model.booster_.predict(X[idx],raw_score=True,num_threads=2).reshape(-1,1)
+    cal=LogisticRegression().fit(raw(v),y[v])
+    predict=lambda idx:cal.predict_proba(raw(idx))[:,1]
+    pv=predict(v)
+    threshold=min((scenario(y[v],pv,x) for x in np.arange(.02,.51,.005)),key=lambda d:d["cost"])["threshold"]
+    p=predict(t)
+    report.update(test=metrics(y[t],p),uncalibrated=metrics(y[t],model.predict_proba(X[t])[:,1]),prevalence=float(y[t].mean()),policy=scenario(y[t],p,threshold),grid=[scenario(y[t],p,x/100) for x in range(101)],groups={k:audit(y[t],p,g[t],threshold) for k,g in groups.items()})
+    edges=[0,.025,.05,.075,.1,.15,.2,.3,.5,1.01]
+    hist=lambda x:np.histogram(x,edges)[0]
+    report["psi"]=drift(hist(pv),hist(p))
+    report["calibration"]=[[float(p[ix].mean()),float(y[t][ix].mean()),int(ix.sum())] for i in range(1,len(edges)) if (ix:=np.digitize(p,edges)==i).any()]
+    contrib=model.booster_.predict(X[t[:1000]],pred_contrib=True,num_threads=2)[:,:-1]
+    report["shap"]=dict(sorted(zip(names,np.abs(contrib).mean(axis=0).tolist()),key=lambda r:-r[1])[:20])
+    joblib.dump((model.booster_,cal,names,np.nanmedian(X[a],axis=0)),"artifacts/model.joblib")
+    Path("reports/results.json").write_text(json.dumps(report,indent=2,allow_nan=False))
+    print(report["test"])
+
+if __name__=="__main__":
+    experiment()
+
