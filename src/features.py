@@ -1,10 +1,14 @@
 """Bound memory by staging one CSV at a time and aggregating before joins."""
 
+import json
+import shutil
+import sys
 from pathlib import Path
 from zipfile import ZipFile
-import json, shutil, tempfile, sys
+
 import duckdb
-from src.data import fetch, KEY
+
+from src.data import KEY, fetch
 
 HISTORY = {
     "bureau": "DAYS_CREDIT CREDIT_DAY_OVERDUE AMT_CREDIT_SUM AMT_CREDIT_SUM_DEBT CNT_CREDIT_PROLONG",
@@ -24,13 +28,14 @@ def build(path):
     Path("artifacts").mkdir(exist_ok=True)
     meta = {"sha256": fetch(path), "rows": {}}
     with (
-        tempfile.TemporaryDirectory(dir="artifacts") as d,
         ZipFile(path) as z,
-        duckdb.connect(d + "/temp.db") as db,
+        duckdb.connect("artifacts/temp.db") as db,
     ):
         q = db.execute
-        q("set memory_limit='320MB'; set threads=2; set preserve_insertion_order=false")
-        csv = Path(d) / "table.csv"
+        q(
+            "set memory_limit='1150MB'; set threads=2; set preserve_insertion_order=false"
+        )
+        csv = Path("artifacts/table.csv")
         for i, table in enumerate(["application_train", *HISTORY]):
             (name,) = [
                 n
@@ -57,7 +62,7 @@ def build(path):
                 cols[cols.index("DAYS_EMPLOYED")] = (
                     "nullif(DAYS_EMPLOYED,365243) as DAYS_EMPLOYED"
                 )
-                q(f"""create table base as select {",".join(cols)},
+                q(f"""create or replace table base as select {",".join(cols)},
                 CODE_GENDER, floor(-DAYS_BIRTH/3652.5)*10 age_band,
                 AMT_CREDIT/nullif(AMT_INCOME_TOTAL,0) credit_income,
                 AMT_ANNUITY/nullif(AMT_INCOME_TOTAL,0) payment_income,
@@ -71,16 +76,20 @@ def build(path):
                     for op in ["min", "max", "avg", "stddev_pop", "sum"]
                 )
                 q(
-                    f"create table h{i} as select {KEY},count(*) h{i}_count,{fields}{EXTRA.get(table, '')} from raw group by 1"
+                    f"create or replace table h{i} as select {KEY},count(*) h{i}_count,{fields}{EXTRA.get(table, '')} from raw group by 1"
                 )
                 meta["rows"][table] = q(f"select sum(h{i}_count) from h{i}").fetchone()[
                     0
                 ]
             csv.unlink()
+        q("checkpoint")
         joins = " ".join(f"left join h{i} using({KEY})" for i in range(1, 6))
         q(
-            f"copy (select * from base {joins} order by {KEY}) to 'artifacts/features.parquet' (format parquet)"
+            f"copy (select * from base {joins}) to 'artifacts/features.parquet' (format parquet)"
         )
+        assert q(
+            "select count(*), count(distinct SK_ID_CURR) from 'artifacts/features.parquet'"
+        ).fetchone() == (n, n)
         Path("reports/source.json").write_text(json.dumps(meta, indent=2))
 
 

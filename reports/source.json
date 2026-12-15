@@ -1,0 +1,12 @@
+{
+  "sha256": "2486e08b6675d604496d99caed7c3d98b8aa4769386dea1c5cfc0a65b893cb12",
+  "rows": {
+    "application_train": 307511,
+    "bureau": 1716428,
+    "previous_application": 1670214,
+    "installments_payments": 13605401,
+    "POS_CASH_balance": 10001358,
+    "credit_card_balance": 3840312
+  },
+  "base": 109
+}

@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 from pathlib import Path
+
 import joblib
 import numpy as np
 from fastapi import FastAPI, HTTPException

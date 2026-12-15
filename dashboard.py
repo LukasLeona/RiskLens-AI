@@ -1,8 +1,9 @@
 import json
 from pathlib import Path
-import streamlit as st
+
 import pandas as pd
 import plotly.express as px
+import streamlit as st
 
 st.set_page_config(page_title="RiskLens", layout="wide")
 st.caption("RISKLENS   /   HOME CREDIT     •     RESEARCH ONLY")

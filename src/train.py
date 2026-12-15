@@ -1,22 +1,28 @@
 """Fit on a reproducible bounded cohort. Freeze choices before test scoring."""
 
-import json, joblib
+import json
 from pathlib import Path
-import numpy as np
+
 import duckdb
-from sklearn.model_selection import train_test_split, StratifiedKFold
-from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.pipeline import make_pipeline
-from sklearn.impute import SimpleImputer
-from sklearn.preprocessing import StandardScaler
+import joblib
+import numpy as np
 from lightgbm import LGBMClassifier
-from src.evaluation import metrics, scenario, audit, drift, auc_interval
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.impute import SimpleImputer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import StratifiedKFold, train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+from src.evaluation import auc_interval, audit, drift, metrics, scenario
 
 
 def cohort():
-    db = duckdb.connect(config={"threads": 2, "memory_limit": "256MB"})
+    db = duckdb.connect(config={"threads": 1, "memory_limit": "850MB"})
     db.execute("create view data as select * from 'artifacts/features.parquet'")
+    assert db.execute(
+        "select count(*),count(distinct SK_ID_CURR) from data"
+    ).fetchone() == (307511, 307511)
     profile = db.execute(
         "select age_band,count(*),avg(TARGET),median(credit_income) from data group by 1 order by 1"
     ).fetchall()
@@ -54,18 +60,20 @@ def experiment():
     names = list(df)
     X = df.to_numpy()
     base = json.loads(Path("reports/source.json").read_text())["base"] - 2
-    report = dict(
-        age_profile=profile,
-        features=len(names),
-        base=base,
-        sizes=list(map(len, [a, v, t])),
-        missing=df.isna().mean().sort_values(ascending=False).head(15).to_dict(),
-        validation={},
-    )
+    report = {
+        "age_profile": profile,
+        "features": len(names),
+        "base": base,
+        "sizes": list(map(len, [a, v, t])),
+        "missing": df.isna().mean().sort_values(ascending=False).head(15).to_dict(),
+        "validation": {},
+    }
     del df
     scores = {}
 
-    def run(label, model, width=len(names)):
+    full_width = len(names)
+
+    def run(label, model, width=full_width):
         model.fit(X[a, :width], y[a])
         pred = model.predict_proba(X[v, :width])[:, 1]
         scores[label] = pred
@@ -94,9 +102,9 @@ def experiment():
         ),
     )
     run("history", tree())
-    from xgboost import XGBClassifier
-    from catboost import CatBoostClassifier
     import optuna
+    from catboost import CatBoostClassifier
+    from xgboost import XGBClassifier
 
     run(
         "xgboost",
@@ -116,12 +124,12 @@ def experiment():
     )
 
     def objective(trial):
-        opts = dict(
-            num_leaves=trial.suggest_int("num_leaves", 8, 36),
-            learning_rate=trial.suggest_float("learning_rate", 0.025, 0.10),
-            n_estimators=trial.suggest_int("n_estimators", 90, 200),
-            min_child_samples=trial.suggest_int("min_child_samples", 30, 140),
-        )
+        opts = {
+            "num_leaves": trial.suggest_int("num_leaves", 8, 36),
+            "learning_rate": trial.suggest_float("learning_rate", 0.025, 0.10),
+            "n_estimators": trial.suggest_int("n_estimators", 90, 200),
+            "min_child_samples": trial.suggest_int("min_child_samples", 30, 140),
+        }
         folds = []
         for j, k in StratifiedKFold(3, shuffle=True, random_state=42).split(a, y[a]):
             m = tree(**opts).fit(X[a[j]], y[a[j]])
@@ -129,7 +137,7 @@ def experiment():
         return np.mean(folds)
 
     study.optimize(objective, n_trials=6)
-    report["trials"] = [dict(auc=r.value, params=r.params) for r in study.trials]
+    report["trials"] = [{"auc": r.value, "params": r.params} for r in study.trials]
     model = run("tuned", tree(**study.best_params))
     report["validation"]["blend"] = metrics(
         y[v], np.mean([scores[k] for k in ["tuned", "catboost", "xgboost"]], axis=0)

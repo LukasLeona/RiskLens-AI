@@ -1,5 +1,6 @@
 import numpy as np
 from fastapi.testclient import TestClient
+
 import api
 from src.evaluation import audit, drift, metrics, scenario
 
@@ -8,9 +9,13 @@ p = np.array([0.1, 0.6, 0.4, 0.8])
 
 
 def test_boundary():
-    assert scenario(y, p, 0.6) == dict(
-        threshold=0.6, flagged=2, false_flags=1, missed=1, cost=6
-    )
+    assert scenario(y, p, 0.6) == {
+        "threshold": 0.6,
+        "flagged": 2,
+        "false_flags": 1,
+        "missed": 1,
+        "cost": 6,
+    }
 
 
 def test_rank():
@@ -64,8 +69,9 @@ def test_simulation():
 def test_dashboard():
     from streamlit.testing.v1 import AppTest
 
-    app = AppTest.from_file("dashboard.py", default_timeout=120).run()
+    app = AppTest.from_file("../dashboard.py", default_timeout=120).run()
     assert not app.exception
     app.slider[0].set_value(100).run()
     assert not app.exception
     assert app.metric[4].value == "0"
+
