@@ -1,0 +1,14 @@
+*.zip
+*.csv
+*.parquet
+*.joblib
+*.pkl
+*.db
+*.log
+.env*
+.venv/
+__pycache__/
+.*cache/
+mlruns/
+catboost_info/
+artifacts/
