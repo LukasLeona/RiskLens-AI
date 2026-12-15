@@ -1,2 +1,104 @@
 # RiskLens AI
-Research benchmark for predicting Home Credit repayment difficulties.
+
+[![checks](https://github.com/LukasLeona/RiskLens-AI/actions/workflows/checks.yml/badge.svg)](https://github.com/LukasLeona/RiskLens-AI/actions/workflows/checks.yml)
+[Model card](MODEL_CARD.md) · [Analysis notebooks](notebooks) · [Run metrics](reports/results.json) · [Kaggle data](https://www.kaggle.com/datasets/rakeshnereduapalli/home-credit-default-risk)
+
+**How much does borrowing history tell us beyond a loan application?** On the same validation applicants, adding five historical tables changed LightGBM ROC AUC from **0.7459 to 0.7559** (+0.0100). Both models used identical settings. The experiment below separates that change from tuning and probability calibration.
+
+![Validation ROC AUC and holdout reliability](reports/benchmark.png)
+
+## Holdout results
+
+| Calibrated LightGBM | Measured value |
+|---|---:|
+| Applicants | 20,431 |
+| ROC AUC | 0.7666 |
+| 95% bootstrap interval | 0.7519–0.7785 |
+| Average precision | 0.2479 |
+| Event rate (random ranking reference) | 0.0803 |
+| Brier loss before → after calibration | 0.067099 → 0.067102 |
+
+Calibration slightly worsened Brier loss and left ranking unchanged. Average precision was 3.09 times the event rate. The strongest raw-margin contributors by mean absolute TreeSHAP magnitude were external_mean, DAYS_EMPLOYED, late_share. These are associations. The random holdout cannot establish how the model will perform on future cohorts.
+
+## Study design
+
+```mermaid
+flowchart LR
+  A[Kaggle archive] --> B[DuckDB aggregation]
+  B --> C[Applicant features]
+  C --> D[Hash sample]
+  D --> E[Fit and tune]
+  D --> F[Validation]
+  E --> F
+  F --> G[Calibrate and freeze]
+  G --> H[Holdout report]
+  H --> I[Streamlit]
+  G --> J[Local simulation API]
+```
+
+The pipeline reads 307,511 labeled applications and 30,833,713 history rows. It produces 107 application features and 114 history features. To bound training cost on a four-thread machine, the models use 102,155 deterministically sampled applicants split into 61,293 fit, 20,431 validation and 20,431 test rows. [Source counts and checksum](reports/source.json) identify the precise input.
+
+### Validation benchmark
+
+| Pipeline | ROC AUC ↑ | Average precision ↑ | Brier loss ↓ |
+|---|---:|---:|---:|
+| blend | 0.7663 | 0.2536 | 0.06705 |
+| xgboost | 0.7636 | 0.2505 | 0.06717 |
+| tuned | 0.7636 | 0.2495 | 0.06719 |
+| logistic | 0.7563 | 0.2415 | 0.06752 |
+| history | 0.7559 | 0.2370 | 0.06790 |
+| forest | 0.7511 | 0.2361 | 0.06834 |
+| catboost | 0.7484 | 0.2280 | 0.06892 |
+| application | 0.7459 | 0.2300 | 0.06814 |
+
+Application and history are the matched LightGBM pair. The tuned model uses six Optuna trials with three stratified folds each. Blend averages the tuned, XGBoost and CatBoost probabilities. Only the prespecified tuned LightGBM pipeline receives logistic recalibration and a final test evaluation.
+
+### What does the threshold cost?
+
+With each missed difficulty assigned five units and each false flag one, validation selected a **17.5%** threshold. On the holdout it flagged **2,262** applications, including 1,660 false flags, and missed 1,038 events. Total simulated cost was 6,850 units versus 8,200 for flagging nobody. Actual financial loss would require exposure, recovery and intervention data.
+
+### Who experiences errors?
+
+| Audit field | Group | Count | Event rate | False positive rate | False negative rate |
+|---|---|---:|---:|---:|---:|
+| CODE_GENDER | F | 13,517 | 7.2% | 8.0% | 64.1% |
+| CODE_GENDER | M | 6,914 | 9.6% | 10.5% | 62.0% |
+| age_band | 20.0 | 2,969 | 11.4% | 20.2% | 46.3% |
+| age_band | 30.0 | 5,407 | 8.9% | 10.0% | 55.8% |
+| age_band | 40.0 | 5,121 | 7.9% | 7.4% | 73.2% |
+| age_band | 50.0 | 4,576 | 6.1% | 5.1% | 71.5% |
+| age_band | 60.0 | 2,358 | 5.7% | 3.1% | 85.8% |
+
+Age bands start at the listed decade. At this threshold, the model missed 85.8% of events among applicants in their sixties versus 46.3% among those in their twenties. The reverse pattern appears in false flags. This gap warrants subgroup calibration and error analysis before any further use. The [model card](MODEL_CARD.md) describes omissions, possible proxies, time leakage risks and interpretation limits. This project is for research only.
+
+## Dashboard preview
+
+![Streamlit validation comparison](reports/dashboard.png)
+
+## Reproduce locally
+
+Use Python 3.12 in a fresh virtual environment. Run commands at the repository root. The dashboard reads the committed aggregate report and needs no raw records.
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run dashboard.py
+```
+
+For a fresh training run, allow several GB of free disk space. Check the Kaggle terms first. The feature command downloads the archive automatically or accepts an existing ZIP path as its argument. Keep the local artifacts private.
+
+```bash
+python -m src.features
+python -m src.train
+python -m src.report --track
+python -m pytest -q
+python -m uvicorn api:app
+```
+
+Open [API docs](http://127.0.0.1:8000/docs) and try POST /simulate with a synthetic override. Other values default to training medians.
+
+```json
+{"features": {"EXT_SOURCE_2": 0.45}}
+```
+
+Alternatively run `docker compose up --build` for the [dashboard](http://localhost:8501) and API. The API requires a locally trained artifact for scoring. CI exercises the dashboard and metrics without downloading data. For the notebooks install JupyterLab separately and select the same Python environment. To inspect tracked runs use the MLflow UI with backend URI `sqlite:///artifacts/experiments.db` in a full MLflow installation.
+
