@@ -18,11 +18,6 @@ def fetch(path=Path("home.zip")):
     with path.open("rb") as f:
         return hashlib.file_digest(f,"sha256").hexdigest()
 
-def read(z, table, columns=None):
-    import polars as pl
-    name, = [n for n in z.namelist() if Path(n).name.lower()==table.lower()+".csv"]
-    with z.open(name) as f:
-        return pl.read_csv(f, columns=columns, infer_schema_length=10000, schema_overrides=None, null_values=["","XNA"],low_memory=True)
-
 if __name__=="__main__":
     print(fetch())
+
