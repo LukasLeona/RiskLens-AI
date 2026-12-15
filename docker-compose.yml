@@ -1,0 +1,9 @@
+services:
+  dashboard:
+    build: .
+    command: streamlit run dashboard.py --server.address 0.0.0.0
+    ports: ["127.0.0.1:8501:8501"]
+  api:
+    build: .
+    volumes: ["./artifacts:/app/artifacts:ro"]
+    ports: ["127.0.0.1:8000:8000"]

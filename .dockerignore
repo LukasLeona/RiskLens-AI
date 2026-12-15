@@ -1,0 +1,6 @@
+*
+!src/
+!reports/
+!api.py
+!dashboard.py
+!requirements.txt

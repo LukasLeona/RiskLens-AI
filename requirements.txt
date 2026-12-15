@@ -1,0 +1,17 @@
+duckdb==2.0.1
+numpy
+scikit-learn
+pandas
+lightgbm
+catboost
+xgboost
+optuna
+fastapi
+uvicorn
+streamlit
+plotly
+pytest
+httpx
+joblib
+matplotlib
+mlflow-skinny
