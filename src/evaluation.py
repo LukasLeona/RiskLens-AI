@@ -12,11 +12,11 @@ def metrics(y, p):
 
 def scenario(y, p, t):
     flag = p >= t
-    fp = int(sum(flag & (y == 0)))
-    fn = int(sum(~flag & (y == 1)))
+    fp = int(np.count_nonzero(flag & (y == 0)))
+    fn = int(np.count_nonzero(~flag & (y == 1)))
     return {
         "threshold": float(t),
-        "flagged": int(sum(flag)),
+        "flagged": int(np.count_nonzero(flag)),
         "false_flags": fp,
         "missed": fn,
         "cost": fp + 5 * fn,
