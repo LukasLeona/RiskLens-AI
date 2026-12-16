@@ -1,4 +1,4 @@
-"""Local research demo. Inputs are engineered feature overrides."""
+"""Local research demo with validated overrides and additive TreeSHAP explanations."""
 
 from functools import lru_cache
 from pathlib import Path
@@ -6,21 +6,47 @@ from pathlib import Path
 import joblib
 import numpy as np
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, FiniteFloat
+from pydantic import BaseModel, ConfigDict, FiniteFloat
 
 app = FastAPI(title="RiskLens research sandbox")
 artifact = Path("artifacts/model.joblib")
+EXCLUDED = {"SK_ID_CURR", "TARGET", "CODE_GENDER", "DAYS_BIRTH", "age_band"}
 
 
 @lru_cache
 def bundle():
     if not artifact.exists():
         raise HTTPException(503, "Train locally with python -m src.train")
-    return joblib.load(artifact)
+    model, cal, names, medians = joblib.load(artifact)
+    if (
+        model.num_feature() != len(names)
+        or len(set(names)) != len(names)
+        or EXCLUDED.intersection(names)
+        or np.shape(medians) != (len(names),)
+        or not np.isfinite(medians).all()
+    ):
+        raise HTTPException(503, "Model and feature contract are inconsistent")
+    return model, cal, names, medians
 
 
 class Example(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
     features: dict[str, FiniteFloat]
+
+
+def constraints(name):
+    """Only impose bounds implied by the feature's definition."""
+    if name.startswith("FLAG_"):
+        return {"enum": [0, 1]}
+    if name.startswith("EXT_SOURCE_") or name in {
+        "external_mean",
+        "refusal_share",
+        "late_share",
+    }:
+        return {"minimum": 0, "maximum": 1}
+    if name in {"AMT_CREDIT", "AMT_ANNUITY", "AMT_INCOME_TOTAL", "AMT_GOODS_PRICE"}:
+        return {"minimum": 0}
+    return {}
 
 
 @app.get("/health")
@@ -33,17 +59,53 @@ def schema():
     return bundle()[2]
 
 
+@app.get("/feature-contract")
+def contract():
+    """JSON Schema for the features object. Omitted values use training medians."""
+    _, _, names, medians = bundle()
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "properties": {
+            k: {"type": "number", "default": float(v), **constraints(k)}
+            for k, v in zip(names, medians)
+        },
+    }
+
+
 @app.post("/simulate")
 def simulate(example: Example):
+    """Simulate independent overrides. Related ratios stay fixed unless supplied.
+
+    Add the baseline, top contributions and remainder to recover the raw margin.
+    The score is sigmoid(slope × margin + intercept). Research use only.
+    """
     model, cal, names, median = bundle()
-    if set(example.features) - set(names):
-        raise HTTPException(422, "Unknown feature. See /features")
+    unknown = sorted(set(example.features) - set(names))
+    if unknown:
+        raise HTTPException(422, {"unknown": unknown, "see": "/feature-contract"})
+    for key, value in example.features.items():
+        bounds = constraints(key)
+        if (
+            ("enum" in bounds and value not in bounds["enum"])
+            or ("minimum" in bounds and value < bounds["minimum"])
+            or ("maximum" in bounds and value > bounds["maximum"])
+        ):
+            raise HTTPException(422, {"feature": key, "constraints": bounds})
     x = np.array([[example.features.get(k, v) for k, v in zip(names, median)]])
     values = model.predict(x, pred_contrib=True, num_threads=1)[0]
-    p = cal.predict_proba([[values.sum()]])[0, 1]
-    top = np.argsort(-abs(values[:-1]))[:8]
+    margin = float(values.sum())
+    p = cal.predict_proba([[margin]])[0, 1]
+    rank = np.argsort(-abs(values[:-1]), kind="stable")
     return {
         "score": float(p),
         "median_defaults": len(names) - len(example.features),
-        "raw_log_odds_contributions": {names[i]: float(values[i]) for i in top},
+        "raw_log_odds_contributions": {names[i]: float(values[i]) for i in rank[:8]},
+        "baseline_log_odds": float(values[-1]),
+        "remaining_log_odds": float(values[rank[8:]].sum()),
+        "raw_log_odds": margin,
+        "calibration": {
+            "slope": float(cal.coef_[0, 0]),
+            "intercept": float(cal.intercept_[0]),
+        },
     }
