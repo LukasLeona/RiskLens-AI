@@ -3,10 +3,7 @@
 import json
 from zipfile import ZipFile
 
-import duckdb
 import pytest
-
-from src import features
 
 APPLICANTS = (
     "SK_ID_CURR,TARGET,CODE_GENDER,DAYS_BIRTH,DAYS_EMPLOYED,AMT_CREDIT,"
@@ -42,6 +39,8 @@ HISTORIES = {
 
 @pytest.fixture
 def build_archive(monkeypatch, tmp_path):
+    from src import features
+
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(features, "fetch", lambda path: "test-digest")
 
@@ -58,6 +57,8 @@ def build_archive(monkeypatch, tmp_path):
 
 def test_aggregate_before_join(build_archive, tmp_path):
     build_archive()
+    import duckdb
+
     # The orphan bureau ID must disappear, while 102 must survive all five joins.
     with duckdb.connect() as db:
         rows = db.execute(

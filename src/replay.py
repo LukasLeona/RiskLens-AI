@@ -10,7 +10,6 @@ from sklearn.metrics import roc_auc_score
 
 from src.diagnostics import group_uncertainty, thresholds
 from src.evaluation import metrics, scenario
-from src.train import cohort
 
 RESULTS = Path("reports/results.json")
 OUTPUT = Path("reports/diagnostics.json")
@@ -61,6 +60,8 @@ def paired_intervals(y, predictions, draws=300):
 
 
 def replay():
+    from src.train import cohort
+
     source = RESULTS.read_text(encoding="utf-8").encode("utf-8")
     report = json.loads(source)
     frame, y, groups, _, _, test, _ = cohort()

@@ -3,7 +3,27 @@
 [![checks](https://github.com/LukasLeona/RiskLens-AI/actions/workflows/checks.yml/badge.svg)](https://github.com/LukasLeona/RiskLens-AI/actions/workflows/checks.yml)
 [Model card](MODEL_CARD.md) · [Analysis notebooks](notebooks) · [Run metrics](reports/results.json) · [Kaggle data](https://www.kaggle.com/datasets/rakeshnereduapalli/home-credit-default-risk)
 
-**How much does borrowing history tell us beyond a loan application?** On the same validation applicants, adding five historical tables changed LightGBM ROC AUC from **0.7459 to 0.7559** (+0.0100). Both models used identical settings. The experiment below separates that change from tuning and probability calibration.
+**What happens when a credit model loses a data feed?** Removing external scores from the same 20,431 holdout applications reduced the number of repayment difficulties detected from **602 to 52**. ROC AUC fell from 0.7666 to 0.7070. The small change in the ranking metric understates the impact at the fixed cutoff.
+
+![Interactive comparison of seven simulated feed outages](reports/dashboard.png)
+
+## Reliability under missing inputs
+
+We replaced each feed and its derived features with missing values, then scored the same applicants using the original model, calibrator and 17.5% threshold. Each row below is an independent simulation. Intervals use 300 paired bootstrap samples.
+
+| Missing inputs | ROC AUC | Change in ROC AUC (95% interval) | Flags changed | Events missed |
+|---|---:|---:|---:|---:|
+| None | 0.7666 | Reference | 0 | 1,038 |
+| External scores and their mean | 0.7070 | −0.0596 (−0.0696 to −0.0479) | 2,152 | 1,588 |
+| All five history tables | 0.7413 | −0.0252 (−0.0305 to −0.0202) | 1,176 | 1,055 |
+| Installment payments | 0.7596 | −0.0070 (−0.0101 to −0.0041) | 717 | 1,009 |
+| Credit bureau | 0.7606 | −0.0060 (−0.0088 to −0.0035) | 612 | 986 |
+
+The bureau outage illustrates why the [full diagnostics](reports/diagnostics.json) include both types of error. Missed events fell by 52 while false flags rose by 382. A useful monitoring plan would track feed availability, missing-value rates and flag volume together. A fallback model would need separate training and evaluation.
+
+## What does borrowing history add?
+
+On the same validation applicants, adding five historical tables changed LightGBM ROC AUC from **0.7459 to 0.7559** (+0.0100). This experiment trains two models with identical settings. The outage study above keeps the fitted model fixed.
 
 ![Validation ROC AUC and holdout reliability](reports/benchmark.png)
 
@@ -71,10 +91,6 @@ With each missed difficulty assigned five units and each false flag one, validat
 
 Age bands start at the listed decade. At this threshold, the model missed 85.8% of events among applicants in their sixties versus 46.3% among those in their twenties. The reverse pattern appears in false flags. This gap warrants subgroup calibration and error analysis before any further use. The [model card](MODEL_CARD.md) describes omissions, possible proxies, time leakage risks and interpretation limits. This project is for research only.
 
-## Dashboard preview
-
-![Streamlit validation comparison](reports/dashboard.png)
-
 ## Reproduce locally
 
 Use Python 3.12 in a fresh virtual environment. Run commands at the repository root. The dashboard reads the committed aggregate report and needs no raw records.
@@ -89,16 +105,23 @@ For a fresh training run, allow several GB of free disk space. Check the Kaggle 
 ```bash
 python -m src.features
 python -m src.train
+python -m src.replay
 python -m src.report --track
 python -m pytest -q
 python -m uvicorn api:app
 ```
 
-Open [API docs](http://127.0.0.1:8000/docs) and try POST /simulate with a synthetic override. Other values default to training medians.
+The replay step checks the saved model against the original holdout metrics and counts before generating the outage, threshold and subgroup diagnostics. The dashboard checks that the diagnostics match the model report. Run replay again after training. It needs the local feature file and model bundle.
+
+### Inspect a synthetic score
+
+Open the [API docs](http://127.0.0.1:8000/docs). Use `GET /feature-contract` for valid names, defaults and bounds. Try `POST /simulate` with a synthetic override. Other values default to training medians. Related ratios and summaries remain unchanged.
 
 ```json
 {"features": {"EXT_SOURCE_2": 0.45}}
 ```
+
+To verify the response, add `baseline_log_odds`, the eight signed contributions and `remaining_log_odds`. Their sum equals `raw_log_odds`. Apply the returned calibration slope and intercept to that margin, then the logistic function, to recover the probability.
 
 Alternatively run `docker compose up --build` for the [dashboard](http://localhost:8501) and API. The API requires a locally trained artifact for scoring. CI exercises the dashboard and metrics without downloading data. For the notebooks install JupyterLab separately and select the same Python environment. To inspect tracked runs use the MLflow UI with backend URI `sqlite:///artifacts/experiments.db` in a full MLflow installation.
 

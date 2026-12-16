@@ -26,7 +26,15 @@ Summed balances across months represent repeated snapshots. They should never be
 
 DuckDB's hash modulo three selects a cohort before stratified splitting with seed 42. The 60% fit portion supplies all imputations and three-fold tuning. A 20% validation set supports model comparisons, logistic recalibration of raw margins and threshold selection. The remaining 20% is held out. The target pipeline is tuned LightGBM throughout. The equal probability blend is an exploratory comparator. A 300-resample percentile interval measures test sampling variability conditional on the fitted pipeline. It excludes variation from retraining.
 
-Average precision summarizes precision and recall. Brier loss is mean squared probability error. The synthetic cost is five times missed events plus false flags. The frozen threshold minimizes this cost over validation thresholds from 2% through 50.5% in half-point steps. The dashboard's separate one-point grid is for sensitivity analysis. Neither grid estimates profit.
+Average precision summarizes precision and recall. Brier loss is mean squared probability error. The synthetic cost is five times missed events plus false flags. The frozen threshold minimizes this cost over validation thresholds from 2% through 50.5% in half-point steps. The dashboard uses a separate 0%–100% grid with half-point steps and adjustable costs for sensitivity analysis. Precision is undefined when nobody is flagged. The costs are hypothetical.
+
+## Post-fit diagnostics
+
+The seven simulations use the existing test cohort after the original analysis. They are exploratory and do not establish performance on new borrowers. No model or cutoff was selected from the simulations. Each outage replaces every affected feature with a missing value, including the derived ratios or summaries associated with that feed. The model uses its learned missing-value paths. This differs from the median profile used by the API.
+
+Each ROC AUC difference compares masked and baseline predictions on the same applicants. The 95% percentile intervals use 300 paired resamples with seed 42. They do not adjust for multiple comparisons or uncertainty from training. The dashboard uses Wilson intervals for subgroup error rates. For example, among applicants in their sixties the miss rate is 85.8% (95% interval 78.9%–90.7%) based on 134 events.
+
+The benchmark was trained using LightGBM 4.7.0. The Windows environment pins 4.6.0 following native access violations with 4.7.0. Replaying the existing model on 4.6.0 reproduced the reported holdout and outage scores. A fresh training run can differ across platforms or library versions.
 
 ## Risks and review
 
