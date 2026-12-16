@@ -1,0 +1,2427 @@
+{
+  "results_sha256": "3a358b85f67aa66ab1b550a484d001249ee5a841d5afdd6bb6e4bed25ec6ba41",
+  "cases": {
+    "External scores": {
+      "columns": 4,
+      "auc": 0.7069562361846812,
+      "ap": 0.17766439691983266,
+      "brier": 0.07213604142920081,
+      "delta_auc": -0.05962474251425487,
+      "flag_changes": 2152,
+      "threshold": 0.175,
+      "flagged": 178,
+      "false_flags": 126,
+      "missed": 1588,
+      "cost": 8066,
+      "delta_auc_ci": [
+        -0.06960071339893577,
+        -0.047929691215713936
+      ]
+    },
+    "Bureau": {
+      "columns": 27,
+      "auc": 0.7605649629882494,
+      "ap": 0.24106379317781246,
+      "brier": 0.06754491980859872,
+      "delta_auc": -0.006016015710686662,
+      "flag_changes": 612,
+      "threshold": 0.175,
+      "flagged": 2642,
+      "false_flags": 1988,
+      "missed": 986,
+      "cost": 6918,
+      "delta_auc_ci": [
+        -0.008796670319042979,
+        -0.0035482061306991337
+      ]
+    },
+    "Previous applications": {
+      "columns": 27,
+      "auc": 0.7632240265513719,
+      "ap": 0.24182294520688857,
+      "brier": 0.067556419659946,
+      "delta_auc": -0.0033569521475641517,
+      "flag_changes": 629,
+      "threshold": 0.175,
+      "flagged": 2461,
+      "false_flags": 1825,
+      "missed": 1004,
+      "cost": 6845,
+      "delta_auc_ci": [
+        -0.005463938354740028,
+        -0.0011155394239916777
+      ]
+    },
+    "Installments": {
+      "columns": 18,
+      "auc": 0.7596051430952285,
+      "ap": 0.2451869840428351,
+      "brier": 0.067425779722073,
+      "delta_auc": -0.006975835603707514,
+      "flag_changes": 717,
+      "threshold": 0.175,
+      "flagged": 2481,
+      "false_flags": 1850,
+      "missed": 1009,
+      "cost": 6895,
+      "delta_auc_ci": [
+        -0.010071835367569577,
+        -0.004073760303889238
+      ]
+    },
+    "Point of sale": {
+      "columns": 21,
+      "auc": 0.7605854709896149,
+      "ap": 0.23982015737655835,
+      "brier": 0.06760930745948567,
+      "delta_auc": -0.005995507709321113,
+      "flag_changes": 535,
+      "threshold": 0.175,
+      "flagged": 2501,
+      "false_flags": 1875,
+      "missed": 1014,
+      "cost": 6945,
+      "delta_auc_ci": [
+        -0.008304323011136861,
+        -0.0036713348047034315
+      ]
+    },
+    "Credit cards": {
+      "columns": 21,
+      "auc": 0.7627992967572697,
+      "ap": 0.24420067897960207,
+      "brier": 0.06733467635097545,
+      "delta_auc": -0.0037816819416663927,
+      "flag_changes": 191,
+      "threshold": 0.175,
+      "flagged": 2161,
+      "false_flags": 1579,
+      "missed": 1058,
+      "cost": 6869,
+      "delta_auc_ci": [
+        -0.005983619808231258,
+        -0.0018406604467270866
+      ]
+    },
+    "All history": {
+      "columns": 114,
+      "auc": 0.7413408371418078,
+      "ap": 0.22677515232677037,
+      "brier": 0.0688817034497261,
+      "delta_auc": -0.02524014155712828,
+      "flag_changes": 1176,
+      "threshold": 0.175,
+      "flagged": 2442,
+      "false_flags": 1857,
+      "missed": 1055,
+      "cost": 7132,
+      "delta_auc_ci": [
+        -0.030530370783288026,
+        -0.020199343329988514
+      ]
+    }
+  },
+  "grid": [
+    {
+      "threshold": 0.0,
+      "flagged": 20431,
+      "false_flags": 18791,
+      "missed": 0,
+      "cost": 18791,
+      "detected": 1640,
+      "correct_negatives": 0,
+      "precision": 0.08027017767118594,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.005,
+      "flagged": 20431,
+      "false_flags": 18791,
+      "missed": 0,
+      "cost": 18791,
+      "detected": 1640,
+      "correct_negatives": 0,
+      "precision": 0.08027017767118594,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.01,
+      "flagged": 20403,
+      "false_flags": 18763,
+      "missed": 0,
+      "cost": 18763,
+      "detected": 1640,
+      "correct_negatives": 28,
+      "precision": 0.08038033622506494,
+      "recall": 1.0
+    },
+    {
+      "threshold": 0.015,
+      "flagged": 19776,
+      "false_flags": 18142,
+      "missed": 6,
+      "cost": 18172,
+      "detected": 1634,
+      "correct_negatives": 649,
+      "precision": 0.08262540453074434,
+      "recall": 0.9963414634146341
+    },
+    {
+      "threshold": 0.02,
+      "flagged": 18313,
+      "false_flags": 16703,
+      "missed": 30,
+      "cost": 16853,
+      "detected": 1610,
+      "correct_negatives": 2088,
+      "precision": 0.08791568830885163,
+      "recall": 0.9817073170731707
+    },
+    {
+      "threshold": 0.025,
+      "flagged": 16534,
+      "false_flags": 14953,
+      "missed": 59,
+      "cost": 15248,
+      "detected": 1581,
+      "correct_negatives": 3838,
+      "precision": 0.09562114430869723,
+      "recall": 0.9640243902439024
+    },
+    {
+      "threshold": 0.03,
+      "flagged": 14766,
+      "false_flags": 13224,
+      "missed": 98,
+      "cost": 13714,
+      "detected": 1542,
+      "correct_negatives": 5567,
+      "precision": 0.10442909386428281,
+      "recall": 0.9402439024390243
+    },
+    {
+      "threshold": 0.035,
+      "flagged": 13309,
+      "false_flags": 11815,
+      "missed": 146,
+      "cost": 12545,
+      "detected": 1494,
+      "correct_negatives": 6976,
+      "precision": 0.11225486512886017,
+      "recall": 0.9109756097560976
+    },
+    {
+      "threshold": 0.04,
+      "flagged": 12032,
+      "false_flags": 10577,
+      "missed": 185,
+      "cost": 11502,
+      "detected": 1455,
+      "correct_negatives": 8214,
+      "precision": 0.12092752659574468,
+      "recall": 0.8871951219512195
+    },
+    {
+      "threshold": 0.045,
+      "flagged": 11013,
+      "false_flags": 9604,
+      "missed": 231,
+      "cost": 10759,
+      "detected": 1409,
+      "correct_negatives": 9187,
+      "precision": 0.1279397076182693,
+      "recall": 0.8591463414634146
+    },
+    {
+      "threshold": 0.05,
+      "flagged": 10075,
+      "false_flags": 8711,
+      "missed": 276,
+      "cost": 10091,
+      "detected": 1364,
+      "correct_negatives": 10080,
+      "precision": 0.13538461538461538,
+      "recall": 0.8317073170731707
+    },
+    {
+      "threshold": 0.055,
+      "flagged": 9298,
+      "false_flags": 7970,
+      "missed": 312,
+      "cost": 9530,
+      "detected": 1328,
+      "correct_negatives": 10821,
+      "precision": 0.14282641428264142,
+      "recall": 0.8097560975609757
+    },
+    {
+      "threshold": 0.06,
+      "flagged": 8603,
+      "false_flags": 7319,
+      "missed": 356,
+      "cost": 9099,
+      "detected": 1284,
+      "correct_negatives": 11472,
+      "precision": 0.14925026153667326,
+      "recall": 0.7829268292682927
+    },
+    {
+      "threshold": 0.065,
+      "flagged": 7974,
+      "false_flags": 6734,
+      "missed": 400,
+      "cost": 8734,
+      "detected": 1240,
+      "correct_negatives": 12057,
+      "precision": 0.15550539252570855,
+      "recall": 0.7560975609756098
+    },
+    {
+      "threshold": 0.07,
+      "flagged": 7448,
+      "false_flags": 6253,
+      "missed": 445,
+      "cost": 8478,
+      "detected": 1195,
+      "correct_negatives": 12538,
+      "precision": 0.16044575725026852,
+      "recall": 0.7286585365853658
+    },
+    {
+      "threshold": 0.075,
+      "flagged": 6957,
+      "false_flags": 5802,
+      "missed": 485,
+      "cost": 8227,
+      "detected": 1155,
+      "correct_negatives": 12989,
+      "precision": 0.16601983613626564,
+      "recall": 0.7042682926829268
+    },
+    {
+      "threshold": 0.08,
+      "flagged": 6459,
+      "false_flags": 5346,
+      "missed": 527,
+      "cost": 7981,
+      "detected": 1113,
+      "correct_negatives": 13445,
+      "precision": 0.1723176962378077,
+      "recall": 0.6786585365853659
+    },
+    {
+      "threshold": 0.085,
+      "flagged": 6059,
+      "false_flags": 4977,
+      "missed": 558,
+      "cost": 7767,
+      "detected": 1082,
+      "correct_negatives": 13814,
+      "precision": 0.1785773229905925,
+      "recall": 0.6597560975609756
+    },
+    {
+      "threshold": 0.09,
+      "flagged": 5711,
+      "false_flags": 4660,
+      "missed": 589,
+      "cost": 7605,
+      "detected": 1051,
+      "correct_negatives": 14131,
+      "precision": 0.18403081772018912,
+      "recall": 0.6408536585365854
+    },
+    {
+      "threshold": 0.095,
+      "flagged": 5397,
+      "false_flags": 4381,
+      "missed": 624,
+      "cost": 7501,
+      "detected": 1016,
+      "correct_negatives": 14410,
+      "precision": 0.1882527329998147,
+      "recall": 0.6195121951219512
+    },
+    {
+      "threshold": 0.1,
+      "flagged": 5055,
+      "false_flags": 4072,
+      "missed": 657,
+      "cost": 7357,
+      "detected": 983,
+      "correct_negatives": 14719,
+      "precision": 0.19446092977250248,
+      "recall": 0.599390243902439
+    },
+    {
+      "threshold": 0.105,
+      "flagged": 4787,
+      "false_flags": 3837,
+      "missed": 690,
+      "cost": 7287,
+      "detected": 950,
+      "correct_negatives": 14954,
+      "precision": 0.19845414664716943,
+      "recall": 0.5792682926829268
+    },
+    {
+      "threshold": 0.11,
+      "flagged": 4514,
+      "false_flags": 3597,
+      "missed": 723,
+      "cost": 7212,
+      "detected": 917,
+      "correct_negatives": 15194,
+      "precision": 0.2031457687195392,
+      "recall": 0.5591463414634147
+    },
+    {
+      "threshold": 0.115,
+      "flagged": 4224,
+      "false_flags": 3335,
+      "missed": 751,
+      "cost": 7090,
+      "detected": 889,
+      "correct_negatives": 15456,
+      "precision": 0.21046401515151514,
+      "recall": 0.5420731707317074
+    },
+    {
+      "threshold": 0.12,
+      "flagged": 4024,
+      "false_flags": 3162,
+      "missed": 778,
+      "cost": 7052,
+      "detected": 862,
+      "correct_negatives": 15629,
+      "precision": 0.21421471172962225,
+      "recall": 0.525609756097561
+    },
+    {
+      "threshold": 0.125,
+      "flagged": 3815,
+      "false_flags": 2977,
+      "missed": 802,
+      "cost": 6987,
+      "detected": 838,
+      "correct_negatives": 15814,
+      "precision": 0.2196592398427261,
+      "recall": 0.5109756097560976
+    },
+    {
+      "threshold": 0.13,
+      "flagged": 3601,
+      "false_flags": 2800,
+      "missed": 839,
+      "cost": 6995,
+      "detected": 801,
+      "correct_negatives": 15991,
+      "precision": 0.2224382116078867,
+      "recall": 0.48841463414634145
+    },
+    {
+      "threshold": 0.135,
+      "flagged": 3416,
+      "false_flags": 2638,
+      "missed": 862,
+      "cost": 6948,
+      "detected": 778,
+      "correct_negatives": 16153,
+      "precision": 0.22775175644028103,
+      "recall": 0.474390243902439
+    },
+    {
+      "threshold": 0.14,
+      "flagged": 3244,
+      "false_flags": 2493,
+      "missed": 889,
+      "cost": 6938,
+      "detected": 751,
+      "correct_negatives": 16298,
+      "precision": 0.2315043156596794,
+      "recall": 0.4579268292682927
+    },
+    {
+      "threshold": 0.145,
+      "flagged": 3071,
+      "false_flags": 2338,
+      "missed": 907,
+      "cost": 6873,
+      "detected": 733,
+      "correct_negatives": 16453,
+      "precision": 0.23868446760013026,
+      "recall": 0.44695121951219513
+    },
+    {
+      "threshold": 0.15,
+      "flagged": 2926,
+      "false_flags": 2215,
+      "missed": 929,
+      "cost": 6860,
+      "detected": 711,
+      "correct_negatives": 16576,
+      "precision": 0.24299384825700615,
+      "recall": 0.43353658536585366
+    },
+    {
+      "threshold": 0.155,
+      "flagged": 2783,
+      "false_flags": 2095,
+      "missed": 952,
+      "cost": 6855,
+      "detected": 688,
+      "correct_negatives": 16696,
+      "precision": 0.24721523535752785,
+      "recall": 0.4195121951219512
+    },
+    {
+      "threshold": 0.16,
+      "flagged": 2662,
+      "false_flags": 1987,
+      "missed": 965,
+      "cost": 6812,
+      "detected": 675,
+      "correct_negatives": 16804,
+      "precision": 0.2535687453042825,
+      "recall": 0.4115853658536585
+    },
+    {
+      "threshold": 0.165,
+      "flagged": 2501,
+      "false_flags": 1853,
+      "missed": 992,
+      "cost": 6813,
+      "detected": 648,
+      "correct_negatives": 16938,
+      "precision": 0.2590963614554178,
+      "recall": 0.3951219512195122
+    },
+    {
+      "threshold": 0.17,
+      "flagged": 2397,
+      "false_flags": 1769,
+      "missed": 1012,
+      "cost": 6829,
+      "detected": 628,
+      "correct_negatives": 17022,
+      "precision": 0.261994159365874,
+      "recall": 0.3829268292682927
+    },
+    {
+      "threshold": 0.175,
+      "flagged": 2262,
+      "false_flags": 1660,
+      "missed": 1038,
+      "cost": 6850,
+      "detected": 602,
+      "correct_negatives": 17131,
+      "precision": 0.2661361626878868,
+      "recall": 0.3670731707317073
+    },
+    {
+      "threshold": 0.18,
+      "flagged": 2152,
+      "false_flags": 1572,
+      "missed": 1060,
+      "cost": 6872,
+      "detected": 580,
+      "correct_negatives": 17219,
+      "precision": 0.2695167286245353,
+      "recall": 0.35365853658536583
+    },
+    {
+      "threshold": 0.185,
+      "flagged": 2040,
+      "false_flags": 1482,
+      "missed": 1082,
+      "cost": 6892,
+      "detected": 558,
+      "correct_negatives": 17309,
+      "precision": 0.2735294117647059,
+      "recall": 0.3402439024390244
+    },
+    {
+      "threshold": 0.19,
+      "flagged": 1950,
+      "false_flags": 1406,
+      "missed": 1096,
+      "cost": 6886,
+      "detected": 544,
+      "correct_negatives": 17385,
+      "precision": 0.27897435897435896,
+      "recall": 0.33170731707317075
+    },
+    {
+      "threshold": 0.195,
+      "flagged": 1852,
+      "false_flags": 1325,
+      "missed": 1113,
+      "cost": 6890,
+      "detected": 527,
+      "correct_negatives": 17466,
+      "precision": 0.2845572354211663,
+      "recall": 0.32134146341463415
+    },
+    {
+      "threshold": 0.2,
+      "flagged": 1750,
+      "false_flags": 1240,
+      "missed": 1130,
+      "cost": 6890,
+      "detected": 510,
+      "correct_negatives": 17551,
+      "precision": 0.2914285714285714,
+      "recall": 0.31097560975609756
+    },
+    {
+      "threshold": 0.205,
+      "flagged": 1670,
+      "false_flags": 1177,
+      "missed": 1147,
+      "cost": 6912,
+      "detected": 493,
+      "correct_negatives": 17614,
+      "precision": 0.2952095808383233,
+      "recall": 0.30060975609756097
+    },
+    {
+      "threshold": 0.21,
+      "flagged": 1600,
+      "false_flags": 1124,
+      "missed": 1164,
+      "cost": 6944,
+      "detected": 476,
+      "correct_negatives": 17667,
+      "precision": 0.2975,
+      "recall": 0.29024390243902437
+    },
+    {
+      "threshold": 0.215,
+      "flagged": 1526,
+      "false_flags": 1059,
+      "missed": 1173,
+      "cost": 6924,
+      "detected": 467,
+      "correct_negatives": 17732,
+      "precision": 0.30602883355176935,
+      "recall": 0.2847560975609756
+    },
+    {
+      "threshold": 0.22,
+      "flagged": 1456,
+      "false_flags": 1008,
+      "missed": 1192,
+      "cost": 6968,
+      "detected": 448,
+      "correct_negatives": 17783,
+      "precision": 0.3076923076923077,
+      "recall": 0.2731707317073171
+    },
+    {
+      "threshold": 0.225,
+      "flagged": 1390,
+      "false_flags": 957,
+      "missed": 1207,
+      "cost": 6992,
+      "detected": 433,
+      "correct_negatives": 17834,
+      "precision": 0.31151079136690646,
+      "recall": 0.26402439024390245
+    },
+    {
+      "threshold": 0.23,
+      "flagged": 1325,
+      "false_flags": 906,
+      "missed": 1221,
+      "cost": 7011,
+      "detected": 419,
+      "correct_negatives": 17885,
+      "precision": 0.31622641509433963,
+      "recall": 0.2554878048780488
+    },
+    {
+      "threshold": 0.235,
+      "flagged": 1259,
+      "false_flags": 854,
+      "missed": 1235,
+      "cost": 7029,
+      "detected": 405,
+      "correct_negatives": 17937,
+      "precision": 0.3216838760921366,
+      "recall": 0.24695121951219512
+    },
+    {
+      "threshold": 0.24,
+      "flagged": 1205,
+      "false_flags": 810,
+      "missed": 1245,
+      "cost": 7035,
+      "detected": 395,
+      "correct_negatives": 17981,
+      "precision": 0.3278008298755187,
+      "recall": 0.24085365853658536
+    },
+    {
+      "threshold": 0.245,
+      "flagged": 1138,
+      "false_flags": 759,
+      "missed": 1261,
+      "cost": 7064,
+      "detected": 379,
+      "correct_negatives": 18032,
+      "precision": 0.3330404217926186,
+      "recall": 0.23109756097560977
+    },
+    {
+      "threshold": 0.25,
+      "flagged": 1087,
+      "false_flags": 715,
+      "missed": 1268,
+      "cost": 7055,
+      "detected": 372,
+      "correct_negatives": 18076,
+      "precision": 0.3422263109475621,
+      "recall": 0.22682926829268293
+    },
+    {
+      "threshold": 0.255,
+      "flagged": 1036,
+      "false_flags": 680,
+      "missed": 1284,
+      "cost": 7100,
+      "detected": 356,
+      "correct_negatives": 18111,
+      "precision": 0.3436293436293436,
+      "recall": 0.21707317073170732
+    },
+    {
+      "threshold": 0.26,
+      "flagged": 985,
+      "false_flags": 646,
+      "missed": 1301,
+      "cost": 7151,
+      "detected": 339,
+      "correct_negatives": 18145,
+      "precision": 0.34416243654822337,
+      "recall": 0.20670731707317072
+    },
+    {
+      "threshold": 0.265,
+      "flagged": 944,
+      "false_flags": 612,
+      "missed": 1308,
+      "cost": 7152,
+      "detected": 332,
+      "correct_negatives": 18179,
+      "precision": 0.3516949152542373,
+      "recall": 0.20243902439024392
+    },
+    {
+      "threshold": 0.27,
+      "flagged": 893,
+      "false_flags": 576,
+      "missed": 1323,
+      "cost": 7191,
+      "detected": 317,
+      "correct_negatives": 18215,
+      "precision": 0.35498320268757,
+      "recall": 0.19329268292682927
+    },
+    {
+      "threshold": 0.275,
+      "flagged": 845,
+      "false_flags": 535,
+      "missed": 1330,
+      "cost": 7185,
+      "detected": 310,
+      "correct_negatives": 18256,
+      "precision": 0.3668639053254438,
+      "recall": 0.18902439024390244
+    },
+    {
+      "threshold": 0.28,
+      "flagged": 813,
+      "false_flags": 512,
+      "missed": 1339,
+      "cost": 7207,
+      "detected": 301,
+      "correct_negatives": 18279,
+      "precision": 0.37023370233702335,
+      "recall": 0.18353658536585366
+    },
+    {
+      "threshold": 0.285,
+      "flagged": 782,
+      "false_flags": 488,
+      "missed": 1346,
+      "cost": 7218,
+      "detected": 294,
+      "correct_negatives": 18303,
+      "precision": 0.37595907928388744,
+      "recall": 0.17926829268292682
+    },
+    {
+      "threshold": 0.29,
+      "flagged": 746,
+      "false_flags": 464,
+      "missed": 1358,
+      "cost": 7254,
+      "detected": 282,
+      "correct_negatives": 18327,
+      "precision": 0.3780160857908847,
+      "recall": 0.1719512195121951
+    },
+    {
+      "threshold": 0.295,
+      "flagged": 717,
+      "false_flags": 440,
+      "missed": 1363,
+      "cost": 7255,
+      "detected": 277,
+      "correct_negatives": 18351,
+      "precision": 0.38633193863319387,
+      "recall": 0.16890243902439026
+    },
+    {
+      "threshold": 0.3,
+      "flagged": 677,
+      "false_flags": 415,
+      "missed": 1378,
+      "cost": 7305,
+      "detected": 262,
+      "correct_negatives": 18376,
+      "precision": 0.3870014771048744,
+      "recall": 0.1597560975609756
+    },
+    {
+      "threshold": 0.305,
+      "flagged": 643,
+      "false_flags": 390,
+      "missed": 1387,
+      "cost": 7325,
+      "detected": 253,
+      "correct_negatives": 18401,
+      "precision": 0.39346811819595645,
+      "recall": 0.15426829268292683
+    },
+    {
+      "threshold": 0.31,
+      "flagged": 611,
+      "false_flags": 368,
+      "missed": 1397,
+      "cost": 7353,
+      "detected": 243,
+      "correct_negatives": 18423,
+      "precision": 0.397708674304419,
+      "recall": 0.14817073170731707
+    },
+    {
+      "threshold": 0.315,
+      "flagged": 585,
+      "false_flags": 346,
+      "missed": 1401,
+      "cost": 7351,
+      "detected": 239,
+      "correct_negatives": 18445,
+      "precision": 0.40854700854700854,
+      "recall": 0.14573170731707316
+    },
+    {
+      "threshold": 0.32,
+      "flagged": 558,
+      "false_flags": 324,
+      "missed": 1406,
+      "cost": 7354,
+      "detected": 234,
+      "correct_negatives": 18467,
+      "precision": 0.41935483870967744,
+      "recall": 0.14268292682926828
+    },
+    {
+      "threshold": 0.325,
+      "flagged": 538,
+      "false_flags": 310,
+      "missed": 1412,
+      "cost": 7370,
+      "detected": 228,
+      "correct_negatives": 18481,
+      "precision": 0.42379182156133827,
+      "recall": 0.13902439024390245
+    },
+    {
+      "threshold": 0.33,
+      "flagged": 508,
+      "false_flags": 290,
+      "missed": 1422,
+      "cost": 7400,
+      "detected": 218,
+      "correct_negatives": 18501,
+      "precision": 0.42913385826771655,
+      "recall": 0.1329268292682927
+    },
+    {
+      "threshold": 0.335,
+      "flagged": 480,
+      "false_flags": 273,
+      "missed": 1433,
+      "cost": 7438,
+      "detected": 207,
+      "correct_negatives": 18518,
+      "precision": 0.43125,
+      "recall": 0.12621951219512195
+    },
+    {
+      "threshold": 0.34,
+      "flagged": 464,
+      "false_flags": 262,
+      "missed": 1438,
+      "cost": 7452,
+      "detected": 202,
+      "correct_negatives": 18529,
+      "precision": 0.4353448275862069,
+      "recall": 0.12317073170731707
+    },
+    {
+      "threshold": 0.345,
+      "flagged": 441,
+      "false_flags": 253,
+      "missed": 1452,
+      "cost": 7513,
+      "detected": 188,
+      "correct_negatives": 18538,
+      "precision": 0.42630385487528344,
+      "recall": 0.11463414634146342
+    },
+    {
+      "threshold": 0.35,
+      "flagged": 415,
+      "false_flags": 236,
+      "missed": 1461,
+      "cost": 7541,
+      "detected": 179,
+      "correct_negatives": 18555,
+      "precision": 0.43132530120481927,
+      "recall": 0.10914634146341463
+    },
+    {
+      "threshold": 0.355,
+      "flagged": 393,
+      "false_flags": 222,
+      "missed": 1469,
+      "cost": 7567,
+      "detected": 171,
+      "correct_negatives": 18569,
+      "precision": 0.4351145038167939,
+      "recall": 0.10426829268292682
+    },
+    {
+      "threshold": 0.36,
+      "flagged": 377,
+      "false_flags": 213,
+      "missed": 1476,
+      "cost": 7593,
+      "detected": 164,
+      "correct_negatives": 18578,
+      "precision": 0.4350132625994695,
+      "recall": 0.1
+    },
+    {
+      "threshold": 0.365,
+      "flagged": 357,
+      "false_flags": 203,
+      "missed": 1486,
+      "cost": 7633,
+      "detected": 154,
+      "correct_negatives": 18588,
+      "precision": 0.43137254901960786,
+      "recall": 0.09390243902439024
+    },
+    {
+      "threshold": 0.37,
+      "flagged": 335,
+      "false_flags": 189,
+      "missed": 1494,
+      "cost": 7659,
+      "detected": 146,
+      "correct_negatives": 18602,
+      "precision": 0.43582089552238806,
+      "recall": 0.08902439024390243
+    },
+    {
+      "threshold": 0.375,
+      "flagged": 320,
+      "false_flags": 181,
+      "missed": 1501,
+      "cost": 7686,
+      "detected": 139,
+      "correct_negatives": 18610,
+      "precision": 0.434375,
+      "recall": 0.08475609756097562
+    },
+    {
+      "threshold": 0.38,
+      "flagged": 307,
+      "false_flags": 172,
+      "missed": 1505,
+      "cost": 7697,
+      "detected": 135,
+      "correct_negatives": 18619,
+      "precision": 0.43973941368078173,
+      "recall": 0.08231707317073171
+    },
+    {
+      "threshold": 0.385,
+      "flagged": 287,
+      "false_flags": 158,
+      "missed": 1511,
+      "cost": 7713,
+      "detected": 129,
+      "correct_negatives": 18633,
+      "precision": 0.44947735191637633,
+      "recall": 0.07865853658536585
+    },
+    {
+      "threshold": 0.39,
+      "flagged": 269,
+      "false_flags": 145,
+      "missed": 1516,
+      "cost": 7725,
+      "detected": 124,
+      "correct_negatives": 18646,
+      "precision": 0.46096654275092935,
+      "recall": 0.07560975609756097
+    },
+    {
+      "threshold": 0.395,
+      "flagged": 258,
+      "false_flags": 137,
+      "missed": 1519,
+      "cost": 7732,
+      "detected": 121,
+      "correct_negatives": 18654,
+      "precision": 0.4689922480620155,
+      "recall": 0.07378048780487804
+    },
+    {
+      "threshold": 0.4,
+      "flagged": 252,
+      "false_flags": 134,
+      "missed": 1522,
+      "cost": 7744,
+      "detected": 118,
+      "correct_negatives": 18657,
+      "precision": 0.46825396825396826,
+      "recall": 0.07195121951219512
+    },
+    {
+      "threshold": 0.405,
+      "flagged": 237,
+      "false_flags": 125,
+      "missed": 1528,
+      "cost": 7765,
+      "detected": 112,
+      "correct_negatives": 18666,
+      "precision": 0.47257383966244726,
+      "recall": 0.06829268292682927
+    },
+    {
+      "threshold": 0.41,
+      "flagged": 232,
+      "false_flags": 121,
+      "missed": 1529,
+      "cost": 7766,
+      "detected": 111,
+      "correct_negatives": 18670,
+      "precision": 0.47844827586206895,
+      "recall": 0.0676829268292683
+    },
+    {
+      "threshold": 0.415,
+      "flagged": 222,
+      "false_flags": 118,
+      "missed": 1536,
+      "cost": 7798,
+      "detected": 104,
+      "correct_negatives": 18673,
+      "precision": 0.46846846846846846,
+      "recall": 0.06341463414634146
+    },
+    {
+      "threshold": 0.42,
+      "flagged": 211,
+      "false_flags": 115,
+      "missed": 1544,
+      "cost": 7835,
+      "detected": 96,
+      "correct_negatives": 18676,
+      "precision": 0.4549763033175355,
+      "recall": 0.05853658536585366
+    },
+    {
+      "threshold": 0.425,
+      "flagged": 203,
+      "false_flags": 111,
+      "missed": 1548,
+      "cost": 7851,
+      "detected": 92,
+      "correct_negatives": 18680,
+      "precision": 0.45320197044334976,
+      "recall": 0.05609756097560976
+    },
+    {
+      "threshold": 0.43,
+      "flagged": 186,
+      "false_flags": 103,
+      "missed": 1557,
+      "cost": 7888,
+      "detected": 83,
+      "correct_negatives": 18688,
+      "precision": 0.44623655913978494,
+      "recall": 0.05060975609756098
+    },
+    {
+      "threshold": 0.435,
+      "flagged": 174,
+      "false_flags": 95,
+      "missed": 1561,
+      "cost": 7900,
+      "detected": 79,
+      "correct_negatives": 18696,
+      "precision": 0.4540229885057471,
+      "recall": 0.048170731707317074
+    },
+    {
+      "threshold": 0.44,
+      "flagged": 162,
+      "false_flags": 87,
+      "missed": 1565,
+      "cost": 7912,
+      "detected": 75,
+      "correct_negatives": 18704,
+      "precision": 0.46296296296296297,
+      "recall": 0.04573170731707317
+    },
+    {
+      "threshold": 0.445,
+      "flagged": 151,
+      "false_flags": 81,
+      "missed": 1570,
+      "cost": 7931,
+      "detected": 70,
+      "correct_negatives": 18710,
+      "precision": 0.46357615894039733,
+      "recall": 0.042682926829268296
+    },
+    {
+      "threshold": 0.45,
+      "flagged": 138,
+      "false_flags": 74,
+      "missed": 1576,
+      "cost": 7954,
+      "detected": 64,
+      "correct_negatives": 18717,
+      "precision": 0.463768115942029,
+      "recall": 0.03902439024390244
+    },
+    {
+      "threshold": 0.455,
+      "flagged": 130,
+      "false_flags": 71,
+      "missed": 1581,
+      "cost": 7976,
+      "detected": 59,
+      "correct_negatives": 18720,
+      "precision": 0.45384615384615384,
+      "recall": 0.03597560975609756
+    },
+    {
+      "threshold": 0.46,
+      "flagged": 123,
+      "false_flags": 65,
+      "missed": 1582,
+      "cost": 7975,
+      "detected": 58,
+      "correct_negatives": 18726,
+      "precision": 0.4715447154471545,
+      "recall": 0.03536585365853658
+    },
+    {
+      "threshold": 0.465,
+      "flagged": 114,
+      "false_flags": 60,
+      "missed": 1586,
+      "cost": 7990,
+      "detected": 54,
+      "correct_negatives": 18731,
+      "precision": 0.47368421052631576,
+      "recall": 0.032926829268292684
+    },
+    {
+      "threshold": 0.47,
+      "flagged": 110,
+      "false_flags": 58,
+      "missed": 1588,
+      "cost": 7998,
+      "detected": 52,
+      "correct_negatives": 18733,
+      "precision": 0.4727272727272727,
+      "recall": 0.03170731707317073
+    },
+    {
+      "threshold": 0.475,
+      "flagged": 107,
+      "false_flags": 56,
+      "missed": 1589,
+      "cost": 8001,
+      "detected": 51,
+      "correct_negatives": 18735,
+      "precision": 0.4766355140186916,
+      "recall": 0.031097560975609756
+    },
+    {
+      "threshold": 0.48,
+      "flagged": 104,
+      "false_flags": 56,
+      "missed": 1592,
+      "cost": 8016,
+      "detected": 48,
+      "correct_negatives": 18735,
+      "precision": 0.46153846153846156,
+      "recall": 0.02926829268292683
+    },
+    {
+      "threshold": 0.485,
+      "flagged": 98,
+      "false_flags": 52,
+      "missed": 1594,
+      "cost": 8022,
+      "detected": 46,
+      "correct_negatives": 18739,
+      "precision": 0.46938775510204084,
+      "recall": 0.02804878048780488
+    },
+    {
+      "threshold": 0.49,
+      "flagged": 89,
+      "false_flags": 47,
+      "missed": 1598,
+      "cost": 8037,
+      "detected": 42,
+      "correct_negatives": 18744,
+      "precision": 0.47191011235955055,
+      "recall": 0.025609756097560974
+    },
+    {
+      "threshold": 0.495,
+      "flagged": 82,
+      "false_flags": 43,
+      "missed": 1601,
+      "cost": 8048,
+      "detected": 39,
+      "correct_negatives": 18748,
+      "precision": 0.47560975609756095,
+      "recall": 0.02378048780487805
+    },
+    {
+      "threshold": 0.5,
+      "flagged": 74,
+      "false_flags": 38,
+      "missed": 1604,
+      "cost": 8058,
+      "detected": 36,
+      "correct_negatives": 18753,
+      "precision": 0.4864864864864865,
+      "recall": 0.02195121951219512
+    },
+    {
+      "threshold": 0.505,
+      "flagged": 71,
+      "false_flags": 37,
+      "missed": 1606,
+      "cost": 8067,
+      "detected": 34,
+      "correct_negatives": 18754,
+      "precision": 0.4788732394366197,
+      "recall": 0.020731707317073172
+    },
+    {
+      "threshold": 0.51,
+      "flagged": 69,
+      "false_flags": 36,
+      "missed": 1607,
+      "cost": 8071,
+      "detected": 33,
+      "correct_negatives": 18755,
+      "precision": 0.4782608695652174,
+      "recall": 0.020121951219512196
+    },
+    {
+      "threshold": 0.515,
+      "flagged": 67,
+      "false_flags": 35,
+      "missed": 1608,
+      "cost": 8075,
+      "detected": 32,
+      "correct_negatives": 18756,
+      "precision": 0.47761194029850745,
+      "recall": 0.01951219512195122
+    },
+    {
+      "threshold": 0.52,
+      "flagged": 60,
+      "false_flags": 31,
+      "missed": 1611,
+      "cost": 8086,
+      "detected": 29,
+      "correct_negatives": 18760,
+      "precision": 0.48333333333333334,
+      "recall": 0.01768292682926829
+    },
+    {
+      "threshold": 0.525,
+      "flagged": 55,
+      "false_flags": 29,
+      "missed": 1614,
+      "cost": 8099,
+      "detected": 26,
+      "correct_negatives": 18762,
+      "precision": 0.4727272727272727,
+      "recall": 0.015853658536585366
+    },
+    {
+      "threshold": 0.53,
+      "flagged": 53,
+      "false_flags": 29,
+      "missed": 1616,
+      "cost": 8109,
+      "detected": 24,
+      "correct_negatives": 18762,
+      "precision": 0.4528301886792453,
+      "recall": 0.014634146341463415
+    },
+    {
+      "threshold": 0.535,
+      "flagged": 51,
+      "false_flags": 28,
+      "missed": 1617,
+      "cost": 8113,
+      "detected": 23,
+      "correct_negatives": 18763,
+      "precision": 0.45098039215686275,
+      "recall": 0.01402439024390244
+    },
+    {
+      "threshold": 0.54,
+      "flagged": 49,
+      "false_flags": 27,
+      "missed": 1618,
+      "cost": 8117,
+      "detected": 22,
+      "correct_negatives": 18764,
+      "precision": 0.4489795918367347,
+      "recall": 0.013414634146341463
+    },
+    {
+      "threshold": 0.545,
+      "flagged": 44,
+      "false_flags": 25,
+      "missed": 1621,
+      "cost": 8130,
+      "detected": 19,
+      "correct_negatives": 18766,
+      "precision": 0.4318181818181818,
+      "recall": 0.011585365853658536
+    },
+    {
+      "threshold": 0.55,
+      "flagged": 40,
+      "false_flags": 23,
+      "missed": 1623,
+      "cost": 8138,
+      "detected": 17,
+      "correct_negatives": 18768,
+      "precision": 0.425,
+      "recall": 0.010365853658536586
+    },
+    {
+      "threshold": 0.555,
+      "flagged": 37,
+      "false_flags": 21,
+      "missed": 1624,
+      "cost": 8141,
+      "detected": 16,
+      "correct_negatives": 18770,
+      "precision": 0.43243243243243246,
+      "recall": 0.00975609756097561
+    },
+    {
+      "threshold": 0.56,
+      "flagged": 34,
+      "false_flags": 18,
+      "missed": 1624,
+      "cost": 8138,
+      "detected": 16,
+      "correct_negatives": 18773,
+      "precision": 0.47058823529411764,
+      "recall": 0.00975609756097561
+    },
+    {
+      "threshold": 0.565,
+      "flagged": 34,
+      "false_flags": 18,
+      "missed": 1624,
+      "cost": 8138,
+      "detected": 16,
+      "correct_negatives": 18773,
+      "precision": 0.47058823529411764,
+      "recall": 0.00975609756097561
+    },
+    {
+      "threshold": 0.57,
+      "flagged": 32,
+      "false_flags": 17,
+      "missed": 1625,
+      "cost": 8142,
+      "detected": 15,
+      "correct_negatives": 18774,
+      "precision": 0.46875,
+      "recall": 0.009146341463414634
+    },
+    {
+      "threshold": 0.575,
+      "flagged": 30,
+      "false_flags": 15,
+      "missed": 1625,
+      "cost": 8140,
+      "detected": 15,
+      "correct_negatives": 18776,
+      "precision": 0.5,
+      "recall": 0.009146341463414634
+    },
+    {
+      "threshold": 0.58,
+      "flagged": 26,
+      "false_flags": 13,
+      "missed": 1627,
+      "cost": 8148,
+      "detected": 13,
+      "correct_negatives": 18778,
+      "precision": 0.5,
+      "recall": 0.007926829268292683
+    },
+    {
+      "threshold": 0.585,
+      "flagged": 24,
+      "false_flags": 13,
+      "missed": 1629,
+      "cost": 8158,
+      "detected": 11,
+      "correct_negatives": 18778,
+      "precision": 0.4583333333333333,
+      "recall": 0.006707317073170732
+    },
+    {
+      "threshold": 0.59,
+      "flagged": 21,
+      "false_flags": 11,
+      "missed": 1630,
+      "cost": 8161,
+      "detected": 10,
+      "correct_negatives": 18780,
+      "precision": 0.47619047619047616,
+      "recall": 0.006097560975609756
+    },
+    {
+      "threshold": 0.595,
+      "flagged": 20,
+      "false_flags": 10,
+      "missed": 1630,
+      "cost": 8160,
+      "detected": 10,
+      "correct_negatives": 18781,
+      "precision": 0.5,
+      "recall": 0.006097560975609756
+    },
+    {
+      "threshold": 0.6,
+      "flagged": 20,
+      "false_flags": 10,
+      "missed": 1630,
+      "cost": 8160,
+      "detected": 10,
+      "correct_negatives": 18781,
+      "precision": 0.5,
+      "recall": 0.006097560975609756
+    },
+    {
+      "threshold": 0.605,
+      "flagged": 17,
+      "false_flags": 9,
+      "missed": 1632,
+      "cost": 8169,
+      "detected": 8,
+      "correct_negatives": 18782,
+      "precision": 0.47058823529411764,
+      "recall": 0.004878048780487805
+    },
+    {
+      "threshold": 0.61,
+      "flagged": 14,
+      "false_flags": 6,
+      "missed": 1632,
+      "cost": 8166,
+      "detected": 8,
+      "correct_negatives": 18785,
+      "precision": 0.5714285714285714,
+      "recall": 0.004878048780487805
+    },
+    {
+      "threshold": 0.615,
+      "flagged": 10,
+      "false_flags": 5,
+      "missed": 1635,
+      "cost": 8180,
+      "detected": 5,
+      "correct_negatives": 18786,
+      "precision": 0.5,
+      "recall": 0.003048780487804878
+    },
+    {
+      "threshold": 0.62,
+      "flagged": 9,
+      "false_flags": 4,
+      "missed": 1635,
+      "cost": 8179,
+      "detected": 5,
+      "correct_negatives": 18787,
+      "precision": 0.5555555555555556,
+      "recall": 0.003048780487804878
+    },
+    {
+      "threshold": 0.625,
+      "flagged": 8,
+      "false_flags": 4,
+      "missed": 1636,
+      "cost": 8184,
+      "detected": 4,
+      "correct_negatives": 18787,
+      "precision": 0.5,
+      "recall": 0.0024390243902439024
+    },
+    {
+      "threshold": 0.63,
+      "flagged": 8,
+      "false_flags": 4,
+      "missed": 1636,
+      "cost": 8184,
+      "detected": 4,
+      "correct_negatives": 18787,
+      "precision": 0.5,
+      "recall": 0.0024390243902439024
+    },
+    {
+      "threshold": 0.635,
+      "flagged": 7,
+      "false_flags": 3,
+      "missed": 1636,
+      "cost": 8183,
+      "detected": 4,
+      "correct_negatives": 18788,
+      "precision": 0.5714285714285714,
+      "recall": 0.0024390243902439024
+    },
+    {
+      "threshold": 0.64,
+      "flagged": 7,
+      "false_flags": 3,
+      "missed": 1636,
+      "cost": 8183,
+      "detected": 4,
+      "correct_negatives": 18788,
+      "precision": 0.5714285714285714,
+      "recall": 0.0024390243902439024
+    },
+    {
+      "threshold": 0.645,
+      "flagged": 5,
+      "false_flags": 2,
+      "missed": 1637,
+      "cost": 8187,
+      "detected": 3,
+      "correct_negatives": 18789,
+      "precision": 0.6,
+      "recall": 0.001829268292682927
+    },
+    {
+      "threshold": 0.65,
+      "flagged": 5,
+      "false_flags": 2,
+      "missed": 1637,
+      "cost": 8187,
+      "detected": 3,
+      "correct_negatives": 18789,
+      "precision": 0.6,
+      "recall": 0.001829268292682927
+    },
+    {
+      "threshold": 0.655,
+      "flagged": 5,
+      "false_flags": 2,
+      "missed": 1637,
+      "cost": 8187,
+      "detected": 3,
+      "correct_negatives": 18789,
+      "precision": 0.6,
+      "recall": 0.001829268292682927
+    },
+    {
+      "threshold": 0.66,
+      "flagged": 4,
+      "false_flags": 2,
+      "missed": 1638,
+      "cost": 8192,
+      "detected": 2,
+      "correct_negatives": 18789,
+      "precision": 0.5,
+      "recall": 0.0012195121951219512
+    },
+    {
+      "threshold": 0.665,
+      "flagged": 4,
+      "false_flags": 2,
+      "missed": 1638,
+      "cost": 8192,
+      "detected": 2,
+      "correct_negatives": 18789,
+      "precision": 0.5,
+      "recall": 0.0012195121951219512
+    },
+    {
+      "threshold": 0.67,
+      "flagged": 4,
+      "false_flags": 2,
+      "missed": 1638,
+      "cost": 8192,
+      "detected": 2,
+      "correct_negatives": 18789,
+      "precision": 0.5,
+      "recall": 0.0012195121951219512
+    },
+    {
+      "threshold": 0.675,
+      "flagged": 4,
+      "false_flags": 2,
+      "missed": 1638,
+      "cost": 8192,
+      "detected": 2,
+      "correct_negatives": 18789,
+      "precision": 0.5,
+      "recall": 0.0012195121951219512
+    },
+    {
+      "threshold": 0.68,
+      "flagged": 4,
+      "false_flags": 2,
+      "missed": 1638,
+      "cost": 8192,
+      "detected": 2,
+      "correct_negatives": 18789,
+      "precision": 0.5,
+      "recall": 0.0012195121951219512
+    },
+    {
+      "threshold": 0.685,
+      "flagged": 4,
+      "false_flags": 2,
+      "missed": 1638,
+      "cost": 8192,
+      "detected": 2,
+      "correct_negatives": 18789,
+      "precision": 0.5,
+      "recall": 0.0012195121951219512
+    },
+    {
+      "threshold": 0.69,
+      "flagged": 3,
+      "false_flags": 1,
+      "missed": 1638,
+      "cost": 8191,
+      "detected": 2,
+      "correct_negatives": 18790,
+      "precision": 0.6666666666666666,
+      "recall": 0.0012195121951219512
+    },
+    {
+      "threshold": 0.695,
+      "flagged": 1,
+      "false_flags": 1,
+      "missed": 1640,
+      "cost": 8201,
+      "detected": 0,
+      "correct_negatives": 18790,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.7,
+      "flagged": 1,
+      "false_flags": 1,
+      "missed": 1640,
+      "cost": 8201,
+      "detected": 0,
+      "correct_negatives": 18790,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.705,
+      "flagged": 1,
+      "false_flags": 1,
+      "missed": 1640,
+      "cost": 8201,
+      "detected": 0,
+      "correct_negatives": 18790,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.71,
+      "flagged": 1,
+      "false_flags": 1,
+      "missed": 1640,
+      "cost": 8201,
+      "detected": 0,
+      "correct_negatives": 18790,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.715,
+      "flagged": 1,
+      "false_flags": 1,
+      "missed": 1640,
+      "cost": 8201,
+      "detected": 0,
+      "correct_negatives": 18790,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.72,
+      "flagged": 1,
+      "false_flags": 1,
+      "missed": 1640,
+      "cost": 8201,
+      "detected": 0,
+      "correct_negatives": 18790,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.725,
+      "flagged": 1,
+      "false_flags": 1,
+      "missed": 1640,
+      "cost": 8201,
+      "detected": 0,
+      "correct_negatives": 18790,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.73,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.735,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.74,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.745,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.75,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.755,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.76,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.765,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.77,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.775,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.78,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.785,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.79,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.795,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.8,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.805,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.81,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.815,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.82,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.825,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.83,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.835,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.84,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.845,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.85,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.855,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.86,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.865,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.87,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.875,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.88,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.885,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.89,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.895,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.9,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.905,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.91,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.915,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.92,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.925,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.93,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.935,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.94,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.945,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.95,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.955,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.96,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.965,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.97,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.975,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.98,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.985,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.99,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 0.995,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    },
+    {
+      "threshold": 1.0,
+      "flagged": 0,
+      "false_flags": 0,
+      "missed": 1640,
+      "cost": 8200,
+      "detected": 0,
+      "correct_negatives": 18791,
+      "precision": null,
+      "recall": 0.0
+    }
+  ],
+  "groups": {
+    "CODE_GENDER": {
+      "F": {
+        "events": 979,
+        "non_events": 12538,
+        "fnr_ci": [
+          0.610931093349664,
+          0.6709047994222698
+        ],
+        "fpr_ci": [
+          0.0755309946211108,
+          0.08503884398136623
+        ]
+      },
+      "M": {
+        "events": 661,
+        "non_events": 6253,
+        "fnr_ci": [
+          0.5826801798298282,
+          0.6564745808886694
+        ],
+        "fpr_ci": [
+          0.09740065130206295,
+          0.11258412575641318
+        ]
+      }
+    },
+    "age_band": {
+      "20.0": {
+        "events": 337,
+        "non_events": 2632,
+        "fnr_ci": [
+          0.4103893275611639,
+          0.5162627878050255
+        ],
+        "fpr_ci": [
+          0.18722471846668873,
+          0.2178988352460063
+        ]
+      },
+      "30.0": {
+        "events": 482,
+        "non_events": 4925,
+        "fnr_ci": [
+          0.5134705318654395,
+          0.6017934065722795
+        ],
+        "fpr_ci": [
+          0.09202839140132398,
+          0.1087980030141965
+        ]
+      },
+      "40.0": {
+        "events": 406,
+        "non_events": 4715,
+        "fnr_ci": [
+          0.6863973641488365,
+          0.7723165993944422
+        ],
+        "fpr_ci": [
+          0.06668603834232632,
+          0.08162185988394606
+        ]
+      },
+      "50.0": {
+        "events": 281,
+        "non_events": 4295,
+        "fnr_ci": [
+          0.6599122148006408,
+          0.7648854972352631
+        ],
+        "fpr_ci": [
+          0.044802733772668885,
+          0.05797878609801389
+        ]
+      },
+      "60.0": {
+        "events": 134,
+        "non_events": 2224,
+        "fnr_ci": [
+          0.7891423611607532,
+          0.9073099313594385
+        ],
+        "fpr_ci": [
+          0.02419021277788776,
+          0.03857972009458831
+        ]
+      }
+    }
+  }
+}
