@@ -71,7 +71,16 @@ def test_dashboard():
 
     app = AppTest.from_file("../dashboard.py", default_timeout=120).run()
     assert not app.exception
-    app.slider[0].set_value(100).run()
-    assert not app.exception
-    assert app.metric[4].value == "0"
+    import json
+    from pathlib import Path
 
+    policy = json.loads(Path("reports/results.json").read_text())["policy"]
+    assert app.slider[0].value == round(policy["threshold"] * 100, 1)
+    assert app.slider[1].value == 5
+    marked = [m.value for m in app.metric if m.label == "Flagged"]
+    assert marked == [format(policy["flagged"], ",")]
+    app.selectbox[0].select("Bureau").run()
+    assert not app.exception
+    app.slider[0].set_value(100.0).run()
+    assert not app.exception
+    assert [m.value for m in app.metric if m.label == "Flagged"] == ["0"]
