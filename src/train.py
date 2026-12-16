@@ -20,24 +20,22 @@ from src.evaluation import auc_interval, audit, drift, metrics, scenario
 def cohort():
     db = duckdb.connect(config={"threads": 1, "memory_limit": "850MB"})
     db.execute("create view data as select * from 'artifacts/features.parquet'")
-    assert db.execute(
-        "select count(*),count(distinct SK_ID_CURR) from data"
-    ).fetchone() == (307511, 307511)
+    expected = json.loads(Path("reports/source.json").read_text())["rows"][
+        "application_train"
+    ]
+    counts = db.execute(
+        "select count(*),count(distinct SK_ID_CURR),count(*) filter(TARGET in (0,1)) from data"
+    ).fetchone()
+    if not expected or counts != (expected, expected, expected):
+        raise ValueError("Applicant grain or labels disagree with source manifest")
     profile = db.execute(
         "select age_band,count(*),avg(TARGET),median(credit_income) from data group by 1 order by 1"
     ).fetchall()
-    assert (
-        sum(row[1] for row in profile)
-        == json.loads(Path("reports/source.json").read_text())["rows"][
-            "application_train"
-        ]
-    )
     df = (
         db.execute("select * from data where hash(SK_ID_CURR)%3=0")
         .df()
         .sort_values("SK_ID_CURR")
     )
-    assert df.SK_ID_CURR.is_unique
     db.close()
     y = df.pop("TARGET").to_numpy()
     df.pop("SK_ID_CURR")
@@ -46,6 +44,8 @@ def cohort():
         np.arange(len(y)), test_size=0.2, random_state=42, stratify=y
     )
     a, v = train_test_split(a, test_size=0.25, random_state=42, stratify=y[a])
+    if {"SK_ID_CURR", "TARGET", "DAYS_BIRTH", *groups}.intersection(df.columns):
+        raise ValueError("ID, target or audit fields leaked into model features")
     return df.astype("float32"), y, groups, a, v, t, profile
 
 

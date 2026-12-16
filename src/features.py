@@ -4,6 +4,7 @@ import json
 import shutil
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 import duckdb
@@ -26,16 +27,27 @@ EXTRA = {
 
 def build(path):
     Path("artifacts").mkdir(exist_ok=True)
+    Path("reports").mkdir(exist_ok=True)
     meta = {"sha256": fetch(path), "rows": {}}
+    with TemporaryDirectory(dir="artifacts") as folder:
+        stage = Path(folder).resolve().relative_to(Path.cwd().resolve())
+        _aggregate(path, stage, meta)
+        # Keep the last successful feature file intact if validation fails.
+        (stage / "features.parquet").replace("artifacts/features.parquet")
+        (stage / "source.json").write_text(json.dumps(meta, indent=2))
+        (stage / "source.json").replace("reports/source.json")
+
+
+def _aggregate(path, stage, meta):
     with (
         ZipFile(path) as z,
-        duckdb.connect("artifacts/temp.db") as db,
+        duckdb.connect(str(stage / "temp.db")) as db,
     ):
         q = db.execute
         q(
             "set memory_limit='1150MB'; set threads=2; set preserve_insertion_order=false"
         )
-        csv = Path("artifacts/table.csv")
+        csv = stage / "table.csv"
         for i, table in enumerate(["application_train", *HISTORY]):
             (name,) = [
                 n
@@ -52,7 +64,10 @@ def build(path):
                 n, unique, valid = q(
                     "select count(*),count(distinct SK_ID_CURR),count(*) filter(TARGET in (0,1)) from raw"
                 ).fetchone()
-                assert n == unique == valid
+                if n == 0 or not n == unique == valid:
+                    raise ValueError(
+                        "Expected unique, non-null applicant IDs and binary labels"
+                    )
                 meta["rows"][table] = n
                 cols = [
                     r[0]
@@ -83,14 +98,15 @@ def build(path):
                 ]
             csv.unlink()
         q("checkpoint")
-        joins = " ".join(f"left join h{i} using({KEY})" for i in range(1, 6))
-        q(
-            f"copy (select * from base {joins}) to 'artifacts/features.parquet' (format parquet)"
+        joins = " ".join(
+            f"left join h{i} using({KEY})" for i in range(1, len(HISTORY) + 1)
         )
-        assert q(
-            "select count(*), count(distinct SK_ID_CURR) from 'artifacts/features.parquet'"
-        ).fetchone() == (n, n)
-        Path("reports/source.json").write_text(json.dumps(meta, indent=2))
+        output = (stage / "features.parquet").as_posix()
+        q(f"copy (select * from base {joins}) to '{output}' (format parquet)")
+        if q(
+            f"select count(*), count(distinct SK_ID_CURR) from '{output}'"
+        ).fetchone() != (n, n):
+            raise ValueError("History joins changed the applicant grain")
 
 
 if __name__ == "__main__":
