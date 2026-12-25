@@ -9,6 +9,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from src.comparison import comparison
+
 st.set_page_config(page_title="RiskLens • Model review", layout="wide")
 teal, ink, orange = "#00776F", "#173955", "#BA4F28"
 raw = Path("reports/results.json").read_text(encoding="utf-8")
@@ -46,6 +48,18 @@ def counts(row):
 
 st.markdown("**:green[RISKLENS]**　 / 　HOME CREDIT　 ·　 RESEARCH ONLY")
 st.title("Repayment risk lab")
+upgrade = Path("reports/upgrade.json")
+if upgrade.exists():
+    section = st.radio(
+        "Report",
+        ["Model comparison", "Baseline diagnostics"],
+        horizontal=True,
+        label_visibility="collapsed",
+    )
+    if section == "Model comparison":
+        comparison(json.loads(upgrade.read_text()))
+        st.stop()
+st.caption("These diagnostics describe the original LightGBM model.")
 frozen = round(r["policy"]["threshold"] * 100, 1)
 base = d["grid"][round(frozen * 2)]
 lo, hi = r["auc_ci"]

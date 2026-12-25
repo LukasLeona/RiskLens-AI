@@ -81,3 +81,29 @@ def test_explanation_reconstructs_direct_prediction(client, fitted):
     logit = params["slope"] * total + params["intercept"]
     assert body["score"] == pytest.approx(1 / (1 + math.exp(-logit)))
     assert body["score"] == pytest.approx(cal.predict_proba([[raw]])[0, 1])
+
+
+@pytest.mark.parametrize(
+    ("feature", "bad"),
+    [
+        ("app_owns_realty", 0.5),
+        ("ext_weighted_123", 1.01),
+        ("ext_missing", 4),
+        ("h2_latest_approved", 2),
+        ("h3_recent_late_share", -1),
+    ],
+)
+def test_v2_feature_bounds(feature, bad):
+    bounds = api.constraints(feature)
+    if "enum" in bounds:
+        assert bad not in bounds["enum"]
+    else:
+        assert not bounds["minimum"] <= bad <= bounds["maximum"]
+
+
+def test_served_version(client, monkeypatch, tmp_path):
+    file = tmp_path / "promoted.joblib"
+    file.touch()
+    monkeypatch.setattr(api, "artifact", file)
+    monkeypatch.setattr(api, "promoted", file)
+    assert client.get("/health").json() == {"trained": True, "version": "v2"}

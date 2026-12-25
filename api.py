@@ -8,8 +8,12 @@ import numpy as np
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict, FiniteFloat
 
+from src.applications_v2 import CATEGORIES
+
+INDICATORS = {"app_" + k for values in CATEGORIES.values() for k in values}
 app = FastAPI(title="RiskLens research sandbox")
-artifact = Path("artifacts/model.joblib")
+promoted = Path("artifacts/v2/model.joblib")
+artifact = promoted if promoted.exists() else Path("artifacts/model.joblib")
 EXCLUDED = {"SK_ID_CURR", "TARGET", "CODE_GENDER", "DAYS_BIRTH", "age_band"}
 
 
@@ -36,12 +40,45 @@ class Example(BaseModel):
 
 def constraints(name):
     """Only impose bounds implied by the feature's definition."""
-    if name.startswith("FLAG_"):
+    if (
+        name.startswith("FLAG_")
+        or name in INDICATORS
+        or name
+        in {
+            "app_employment_missing",
+            "app_housing_missing",
+            "app_occupation_missing",
+            "h2_latest_approved",
+            "h2_latest_refused",
+            "h2_latest_cash",
+            "h2_latest_revolving",
+            "h2_latest_cross_sell",
+            "h2_latest_office",
+            "h2_latest_high_yield",
+        }
+    ):
         return {"enum": [0, 1]}
+    if name == "ext_missing":
+        return {"enum": [0, 1, 2, 3]}
+    if name == "ext_sum":
+        return {"minimum": 0, "maximum": 3}
+    if name == "ext_difference_23":
+        return {"minimum": -1, "maximum": 1}
+    if name.startswith(("h2_", "h3_")) and name.endswith("_share"):
+        return {"minimum": 0, "maximum": 1}
     if name.startswith("EXT_SOURCE_") or name in {
         "external_mean",
         "refusal_share",
         "late_share",
+        "ext_min",
+        "ext_max",
+        "ext_range",
+        "ext_weighted_123",
+        "ext_std",
+        "ext_product_12",
+        "ext_product_13",
+        "ext_product_23",
+        "ext_product_123",
     }:
         return {"minimum": 0, "maximum": 1}
     if name in {"AMT_CREDIT", "AMT_ANNUITY", "AMT_INCOME_TOTAL", "AMT_GOODS_PRICE"}:
@@ -51,7 +88,12 @@ def constraints(name):
 
 @app.get("/health")
 def health():
-    return {"trained": artifact.exists()}
+    return {
+        "trained": artifact.exists(),
+        "version": ("v2" if artifact == promoted else "v1")
+        if artifact.exists()
+        else None,
+    }
 
 
 @app.get("/features")

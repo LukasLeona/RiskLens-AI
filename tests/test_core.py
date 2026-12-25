@@ -74,6 +74,16 @@ def test_dashboard():
     import json
     from pathlib import Path
 
+    improved = json.loads(Path("reports/upgrade.json").read_text())
+    assert app.metric[1].value == format(
+        improved["cohorts"]["independent"]["challenger"]["auc"], ".4f"
+    )
+    app.radio[1].set_value("Original holdout").run()
+    assert app.metric[1].value == format(
+        improved["cohorts"]["original"]["challenger"]["auc"], ".4f"
+    )
+    app.radio[0].set_value("Baseline diagnostics").run()
+    assert not app.exception
     policy = json.loads(Path("reports/results.json").read_text())["policy"]
     assert app.slider[0].value == round(policy["threshold"] * 100, 1)
     assert app.slider[1].value == 5
