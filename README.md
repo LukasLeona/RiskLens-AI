@@ -3,6 +3,36 @@
 [![checks](https://github.com/LukasLeona/RiskLens-AI/actions/workflows/checks.yml/badge.svg)](https://github.com/LukasLeona/RiskLens-AI/actions/workflows/checks.yml)
 [Model card](MODEL_CARD.md) · [Analysis notebooks](notebooks) · [Run metrics](reports/results.json) · [Kaggle data](https://www.kaggle.com/datasets/rakeshnereduapalli/home-credit-default-risk)
 
+## Version 2 · Model comparison
+
+An **equal-weight blend of two LightGBM models** reached 0.7836 validation ROC AUC. One uses 547 trees with up to 31 leaves and the other uses 516 trees with up to 15 leaves. The original model and the blend then scored the same applicants in each test cohort. The second cohort contains applicants outside the original modeling sample.
+
+| Holdout | Applicants | v1 ROC AUC | v2 ROC AUC | Change | Paired 95% interval |
+|---|---:|---:|---:|---:|---:|
+| Original | 20,431 | 0.7666 | **0.7854** | +0.0188 | +0.0136 to +0.0240 |
+| Independent | 51,452 | 0.7634 | **0.7872** | +0.0238 | +0.0207 to +0.0270 |
+
+On the independent cohort, average precision improved from 0.2449 to **0.2769** and Brier loss fell from 0.06697 to **0.06532**. These are random holdouts from the same historical dataset. Performance on future applications remains unknown.
+
+**Threshold trade-off.** The original model used a 17.5% cutoff and the blend used 15.5%. On the independent cohort the blend caught 422 additional repayment difficulties and raised 1,267 additional false flags. The simulated cost fell from 17,188 to 16,345 units under a five-to-one penalty for missed events. These counts reflect both the model and cutoff changes. The blend missed 80.8% of events among applicants in their sixties and 38.4% among those in their twenties. These disparities warrant further study.
+
+![Two-model comparison in Streamlit](reports/comparison.png)
+
+### Where did the gain come from?
+
+| Validation experiment | Training rows | Inputs | ROC AUC |
+|---|---:|---:|---:|
+| Original tuned LightGBM | 61,293 | 221 | 0.7636 |
+| Same settings, larger training cohort | 215,197 | 221 | 0.7684 |
+| Add 54 application features and 48 history features | 215,197 | 323 | 0.7721 |
+| Selected pipeline | 215,197 | 323 | 0.7836 |
+
+The new inputs describe application categories, score interactions, changes in payment timing and recent loan decisions. Three full-feature LightGBM fits and their four equal-weight margin blends competed on validation. The winner was calibrated and assigned a 15.5% threshold before holdout scoring. The [comparison report](reports/upgrade.json) includes every validation result, both holdout comparisons, simulated costs and subgroup errors. See the [model card](MODEL_CARD.md) for split construction, limits and the paired bootstrap.
+
+## Original model diagnostics
+
+The following outage, threshold and attribution results describe v1. The dashboard keeps them under **Baseline diagnostics**.
+
 **What happens when a credit model loses a data feed?** Removing external scores from the same 20,431 holdout applications reduced the number of repayment difficulties detected from **602 to 52**. ROC AUC fell from 0.7666 to 0.7070. The small change in the ranking metric understates the impact at the fixed cutoff.
 
 ![Interactive comparison of seven simulated feed outages](reports/dashboard.png)
@@ -107,9 +137,20 @@ python -m src.features
 python -m src.train
 python -m src.replay
 python -m src.report --track
+python -m src.applications_v2
+python -m src.history_v2
+python -m src.cohort_v2
+python -m src.fit_v2 control
+python -m src.fit_v2 expanded
+python -m src.fit_v2 regularized
+python -m src.fit_v2 shallow
+python -m src.fit_v2 select
+python -m src.evaluate_v2
 python -m pytest -q
 python -m uvicorn api:app
 ```
+
+The v2 steps reuse the v1 features and fitted bundle. Each training process exits before the next fit to limit memory use. Evaluation checks the v1 reference scores and promotes v2 locally if both ROC AUC changes are positive. Start or restart the API after evaluation and inspect `GET /health` for the active model version. Only aggregate reports are published.
 
 The replay step checks the saved model against the original holdout metrics and counts before generating the outage, threshold and subgroup diagnostics. The dashboard checks that the diagnostics match the model report. Run replay again after training. It needs the local feature file and model bundle.
 
