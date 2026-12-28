@@ -4,6 +4,35 @@
 
 Research on historical Home Credit applications with a binary repayment difficulty label. The target is the dataset's definition of difficulty. It does not measure lifetime loss, fraud or creditworthiness. Do not use these scores to grant or deny credit.
 
+## Version 3 · More detailed borrowing history
+
+### Data and timing
+
+The v3 study uses the v2 row order and the same 215,197 training, 20,431 validation, 20,431 original test and 51,452 second test applicants. It checks the v2 metrics on both cohorts before publishing comparisons. Both test sets had already been reported in the previous study. These are repeat benchmark comparisons. A later time period or separate lender would be needed to assess generalization beyond these records.
+
+The matrix contains all 323 v2 inputs and 187 additions.
+
+| New block | Inputs | Construction |
+|---|---:|---|
+| Bureau loans and monthly statements | 60 | Require negative opening and update days and exclude realized closures on or after day zero. Future contractual maturities are allowed. Use negative statement months only. Closed and unknown months do not enter severity denominators. |
+| Credit card and point-of-sale balances | 44 | Measure utilization, repayment and status changes across months −6 to −1 and −12 to −7. No snapshots from the application month. |
+| Previous applications | 45 | Use prior decisions, including term and payment ratios, refusal attributes and the maximum number of applications within 30 days. Scheduled excess payments over principal are a contract proxy. |
+| Changes from prior activity | 22 | Compare amounts, debt, employment and payment timing. A nonpositive denominator or missing input gives a missing ratio. |
+| Comparable offers | 16 | Frequency and median features use only the fit rows. Require at least 30 similar offers for a median. Other features compare the current request with recent approvals and refusals. |
+
+The previous history blocks retain their timing limitations. For example, a bureau opening in the original summary can be dated day zero, and some new differences reuse those summaries. Relative dates cannot establish when a lender received a record. The setup does not guarantee point-in-time correctness. Reported gender, age and row IDs remain outside model inputs, although proxy information can persist.
+
+### How a model is selected
+
+Two full-width LightGBM fits use 31 and 17 leaves respectively. Each stops after 85 rounds without validation ROC AUC improvement, subject to caps of 830 and 900 trees. Candidate blends give the original v2 ensemble either zero or 20% weight. The remaining weight goes to the two new models in quarter steps. Validation ROC AUC ranks these ten options. The selected blend's raw margin receives logistic calibration on validation rows. The validation cutoff minimizes five units per missed event plus one per false flag. All weights, calibration and cutoffs are fixed before the two holdouts are scored.
+
+The API prefers a locally promoted v3 artifact when v3 ROC AUC exceeds v2 on both cohorts. This benchmark rule uses point estimates. It does not establish readiness for real lending. Contributions are weighted in raw margin units and exclude the final logistic calibration. The report includes the 30 largest mean absolute contributions across 512 seeded second-holdout rows. The measured values depend on the fitted model and correlated inputs can share credit.
+
+### Reading the comparison
+
+The [v3 report](reports/v3.json) uses 1,000 paired bootstrap samples within each cohort. The score changes condition on the fitted models. Each capacity comparison ranks applicants by score, reviews the same integer number in each version and breaks ties by the saved row order. This measures recall and precision at an identical workload. The separate validation cutoffs can produce different workloads. Different error rates across age or gender groups still require investigation.
+
+
 ## Version 2 comparison
 
 The v2 study keeps the original 20,431-row validation set and 20,431-row test set. Sort labeled applicants by ID before reconstructing the original split. Hash residues 1 and 2 modulo 12 form a second holdout of 51,452 people outside the original modeling sample. The remaining 153,904 previously unused applicants join the original 61,293 training examples. Both holdouts come from the same historical source. The second holdout has no role in feature selection, fitting, calibration, early stopping or threshold choice. The original test results were already known before this study.

@@ -1,7 +1,29 @@
 # RiskLens AI
 
 [![checks](https://github.com/LukasLeona/RiskLens-AI/actions/workflows/checks.yml/badge.svg)](https://github.com/LukasLeona/RiskLens-AI/actions/workflows/checks.yml)
-[Model card](MODEL_CARD.md) · [Analysis notebooks](notebooks) · [Run metrics](reports/results.json) · [Kaggle data](https://www.kaggle.com/datasets/rakeshnereduapalli/home-credit-default-risk)
+[Model card](MODEL_CARD.md) · [Analysis notebooks](notebooks) · [Latest metrics](reports/v3.json) · [Kaggle data](https://www.kaggle.com/datasets/rakeshnereduapalli/home-credit-default-risk)
+
+## Version 3 · Ranking repayment difficulty
+
+RiskLens uses seven Home Credit tables to study repayment difficulty. With the training cohort held constant at **215,197 applicants**, version 3 adds 187 features and compares ten combinations of LightGBM predictions. Both versions scored the same applicants in each holdout.
+
+| Holdout | Applicants | v2 ROC AUC | v3 ROC AUC | Change | Paired 95% interval |
+|---|---:|---:|---:|---:|---:|
+| Original | 20,431 | 0.7854 | **0.7904** | +0.0050 | +0.0014 to +0.0086 |
+| Second | 51,452 | 0.7872 | **0.7972** | +0.0100 | +0.0078 to +0.0122 |
+
+**At equal review capacity**, ranking the highest-scoring 10% of the second holdout flags 5,145 applicants in either version. V2 found 1,551 repayment difficulties and v3 found **1,588** (+37). Average precision across thresholds changed from 0.2769 to 0.2901.
+
+![Holdout and review capacity comparison](reports/v3.png)
+
+### How the model changed
+
+* **History.** New features describe active balances, past-due bureau statements, changes in card utilization, point-of-sale payments and bursts of prior applications.
+* **Context.** The current request is compared with prior loans and similar offers. Prices and offer frequencies use training rows alone.
+* **Selection.** The best validation ROC AUC was 0.7923 with 50% history, 50% compact. The history model uses 821 trees with up to 31 leaves and the compact model uses 761 trees with up to 17. The selected raw margin receives logistic calibration.
+* **Operating point.** At their separate validation cutoffs (15.5% and 16.5%), v2 and v3 respectively missed 2,178 and 2,168 events on the second holdout, with 5,455 and 5,065 false flags. These counts depend on both ranking and cutoff.
+
+Both holdouts were previously evaluated for v2. They are useful for a repeat comparison within the historical dataset. Neither establishes future performance. See the [model card](MODEL_CARD.md) for timing caveats and the [v3 results](reports/v3.json) for training curves, subgroup errors, feature contributions and every candidate score. Research use only.
 
 ## Version 2 · Model comparison
 
@@ -130,29 +152,15 @@ python -m pip install -r requirements.txt
 python -m streamlit run dashboard.py
 ```
 
-For a fresh training run, allow several GB of free disk space. Check the Kaggle terms first. The feature command downloads the archive automatically or accepts an existing ZIP path as its argument. Keep the local artifacts private.
+For a fresh run, check the [Kaggle terms](https://www.kaggle.com/datasets/rakeshnereduapalli/home-credit-default-risk) and allow several GB of disk space. Run the following from the checkout root after installing dependencies. It obtains the pinned archive if absent and trains all versions sequentially.
 
 ```bash
-python -m src.features
-python -m src.train
-python -m src.replay
-python -m src.report --track
-python -m src.applications_v2
-python -m src.history_v2
-python -m src.cohort_v2
-python -m src.fit_v2 control
-python -m src.fit_v2 expanded
-python -m src.fit_v2 regularized
-python -m src.fit_v2 shallow
-python -m src.fit_v2 select
-python -m src.evaluate_v2
+python -m src.run_v3 home.zip --from-scratch
 python -m pytest -q
 python -m uvicorn api:app
 ```
 
-The v2 steps reuse the v1 features and fitted bundle. Each training process exits before the next fit to limit memory use. Evaluation checks the v1 reference scores and promotes v2 locally if both ROC AUC changes are positive. Start or restart the API after evaluation and inspect `GET /health` for the active model version. Only aggregate reports are published.
-
-The replay step checks the saved model against the original holdout metrics and counts before generating the outage, threshold and subgroup diagnostics. The dashboard checks that the diagnostics match the model report. Run replay again after training. It needs the local feature file and model bundle.
+If the original v2 artifacts are already present, use `python -m src.run_v3 home.zip` to train v3 alone. Change the ZIP argument to use a different local path. The [runner](src/run_v3.py) lists the individual stages. A clean run can differ slightly with the platform and LightGBM version. The dashboard and API use local aggregate reports and trusted model bundles respectively. The API picks the newest promoted bundle at startup. Inspect `GET /health` to confirm its version. Restart after training. Source records and fitted weights stay local.
 
 ### Inspect a synthetic score
 
