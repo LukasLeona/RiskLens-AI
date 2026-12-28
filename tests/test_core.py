@@ -74,6 +74,17 @@ def test_dashboard():
     import json
     from pathlib import Path
 
+    latest = json.loads(Path("reports/v3.json").read_text())
+    assert app.metric[1].value == format(
+        latest["cohorts"]["independent"]["challenger"]["auc"], ".4f"
+    )
+    app.select_slider[0].set_value(20).run()
+    assert not app.exception
+    assert app.metric[4].value == format(
+        latest["cohorts"]["independent"]["capacity"]["v3"]["20"]["reviewed"], ","
+    )
+    app.radio[0].set_value("v2 vs v1").run()
+    assert not app.exception
     improved = json.loads(Path("reports/upgrade.json").read_text())
     assert app.metric[1].value == format(
         improved["cohorts"]["independent"]["challenger"]["auc"], ".4f"

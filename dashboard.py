@@ -10,6 +10,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.comparison import comparison
+from src.review_v3 import display_v3
 
 st.set_page_config(page_title="RiskLens • Model review", layout="wide")
 teal, ink, orange = "#00776F", "#173955", "#BA4F28"
@@ -49,14 +50,19 @@ def counts(row):
 st.markdown("**:green[RISKLENS]**　 / 　HOME CREDIT　 ·　 RESEARCH ONLY")
 st.title("Repayment risk lab")
 upgrade = Path("reports/upgrade.json")
+recent = Path("reports/v3.json")
 if upgrade.exists():
     section = st.radio(
         "Report",
-        ["Model comparison", "Baseline diagnostics"],
+        (["v3 vs v2"] if recent.exists() else [])
+        + ["v2 vs v1", "Baseline diagnostics"],
         horizontal=True,
         label_visibility="collapsed",
     )
-    if section == "Model comparison":
+    if section == "v3 vs v2":
+        display_v3(json.loads(recent.read_text()), chart)
+        st.stop()
+    if section == "v2 vs v1":
         comparison(json.loads(upgrade.read_text()))
         st.stop()
 st.caption("These diagnostics describe the original LightGBM model.")
