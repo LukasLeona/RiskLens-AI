@@ -39,6 +39,9 @@ def verified_ids(db, split):
 
 def prepare():
     ROOT.mkdir(parents=True, exist_ok=True)
+    # Leave the served bundle intact. A failed feature refresh must block fitting.
+    for manifest in ("columns.json", "blocks.json"):
+        (ROOT / manifest).unlink(missing_ok=True)
     ordered = json.loads((LEGACY / "columns.json").read_text())
     with duckdb.connect(config={"threads": 1, "memory_limit": "350MB"}) as db:
         ids = verified_ids(db, read_split())
@@ -54,7 +57,9 @@ def prepare():
     names = [col for names in ordered.values() for col in names]
     if len(names) != len(set(names)) or DROP.intersection(names):
         raise ValueError("Duplicate or reserved column")
-    (ROOT / "blocks.json").write_text(json.dumps(ordered))
+    temp = ROOT / "blocks.part"
+    temp.write_text(json.dumps(ordered))
+    temp.replace(ROOT / "blocks.json")
     print("Aligned", len(ids), "rows and", len(names), "features")
 
 

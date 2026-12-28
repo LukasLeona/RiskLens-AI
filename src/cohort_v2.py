@@ -69,6 +69,13 @@ def collect(con, path, ids, prefix, *, required, destination=None):
 
 def prepare(base_only=False):
     ROOT.mkdir(exist_ok=True, parents=True)
+    # A rebuild can partially overwrite arrays. Invalidate dependent manifests first.
+    for path in (
+        ROOT / "columns.json",
+        ROOT.parent / "v3/blocks.json",
+        ROOT.parent / "v3/columns.json",
+    ):
+        path.unlink(missing_ok=True)
     with duckdb.connect(config={"threads": 1, "memory_limit": "550MB"}) as db:
         meta = db.execute(
             """select SK_ID_CURR,TARGET,hash(SK_ID_CURR)%12 bucket,

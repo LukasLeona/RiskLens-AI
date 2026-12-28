@@ -62,6 +62,7 @@ def offer_context(x, fit):
 
 
 def build():
+    (ROOT / "columns.json").unlink(missing_ok=True)
     schema = json.loads((ROOT / "blocks.json").read_text())
     fit = read_split()["fit"]
     x = {
@@ -77,7 +78,9 @@ def build():
         raise ValueError("Invalid derived features")
     np.save(ROOT / "derived_context.npy", z)
     schema["derived_context"] = list(derived)
-    (ROOT / "columns.json").write_text(json.dumps(schema))
+    temp = ROOT / "columns.part"
+    temp.write_text(json.dumps(schema))
+    temp.replace(ROOT / "columns.json")
     print("Total inputs", sum(map(len, schema.values())))
 
 
