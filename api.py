@@ -13,7 +13,11 @@ from src.applications_v2 import CATEGORIES
 INDICATORS = {"app_" + k for values in CATEGORIES.values() for k in values}
 app = FastAPI(title="RiskLens research sandbox")
 promoted = Path("artifacts/v2/model.joblib")
-artifact = promoted if promoted.exists() else Path("artifacts/model.joblib")
+latest = Path("artifacts/v3/model.joblib")
+artifact = next(
+    (path for path in (latest, promoted) if path.exists()),
+    Path("artifacts/model.joblib"),
+)
 EXCLUDED = {"SK_ID_CURR", "TARGET", "CODE_GENDER", "DAYS_BIRTH", "age_band"}
 
 
@@ -26,6 +30,7 @@ def bundle():
         model.num_feature() != len(names)
         or len(set(names)) != len(names)
         or EXCLUDED.intersection(names)
+        or tuple(getattr(model, "names", names)) != tuple(names)
         or np.shape(medians) != (len(names),)
         or not np.isfinite(medians).all()
     ):
@@ -64,6 +69,17 @@ def constraints(name):
         return {"minimum": 0, "maximum": 3}
     if name == "ext_difference_23":
         return {"minimum": -1, "maximum": 1}
+    if name.startswith(("bur_", "pos_", "card_", "loan_")):
+        if (
+            name.endswith("_count")
+            or "_days_since_" in name
+            or "_months_since_" in name
+        ):
+            return {"minimum": 0}
+        if ("_share" in name and name != "card_atm_draw_share") or "_frequency" in name:
+            return {"minimum": 0, "maximum": 1}
+    if name.startswith("offer_frequency_"):
+        return {"minimum": 0}
     if name.startswith(("h2_", "h3_")) and name.endswith("_share"):
         return {"minimum": 0, "maximum": 1}
     if name.startswith("EXT_SOURCE_") or name in {
@@ -90,7 +106,9 @@ def constraints(name):
 def health():
     return {
         "trained": artifact.exists(),
-        "version": ("v2" if artifact == promoted else "v1")
+        "version": (
+            "v3" if artifact == latest else "v2" if artifact == promoted else "v1"
+        )
         if artifact.exists()
         else None,
     }

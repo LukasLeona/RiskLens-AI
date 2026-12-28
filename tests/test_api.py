@@ -107,3 +107,16 @@ def test_served_version(client, monkeypatch, tmp_path):
     monkeypatch.setattr(api, "artifact", file)
     monkeypatch.setattr(api, "promoted", file)
     assert client.get("/health").json() == {"trained": True, "version": "v2"}
+
+
+def test_v3_serving(client, monkeypatch, tmp_path):
+    file = tmp_path / "v3.joblib"
+    file.touch()
+    monkeypatch.setattr(api, "artifact", file)
+    monkeypatch.setattr(api, "latest", file)
+    assert client.get("/health").json() == {"trained": True, "version": "v3"}
+    assert api.constraints("bur_active_count") == {"minimum": 0}
+    assert api.constraints("pos_active_share_6m") == {"minimum": 0, "maximum": 1}
+    assert not api.constraints("change_phone_job")
+    assert not api.constraints("card_utilization_max")
+    assert not api.constraints("bur_12m_late_delta")
