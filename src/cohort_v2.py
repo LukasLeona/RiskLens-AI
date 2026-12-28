@@ -34,12 +34,12 @@ def partitions(buckets, y):
     return parts
 
 
-def collect(con, path, ids, prefix, *, required):
+def collect(con, path, ids, prefix, *, required, destination=None):
     """Scatter numeric batches into sorted applicant order without a wide join."""
     cols = [c for c in con.read_parquet(str(path)).columns if c not in DROP]
     if not cols or not all(c.startswith(prefix) for c in cols):
         raise ValueError(f"Unexpected schema in {path}")
-    target = ROOT / (path.stem + ".npy")
+    target = (destination or ROOT) / (path.stem + ".npy")
     a = np.lib.format.open_memmap(
         target, mode="w+", shape=(len(ids), len(cols)), dtype="float32"
     )
