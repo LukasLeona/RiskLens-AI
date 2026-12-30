@@ -31,3 +31,34 @@ def test_interrupted_refresh_disables_training_but_preserves_bundle(
         cohort_v3.prepare()
     assert (tmp_path / "model.joblib").read_text() == "old"
     assert not list(tmp_path.glob("*.json"))
+
+
+def test_preview_without_data(tmp_path, monkeypatch, capsys):
+    from src import run_v3
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(run_v3.sys, "argv", ["runner", "data set.zip", "--dry-run"])
+    monkeypatch.setattr(
+        run_v3.subprocess, "run", lambda *a, **kw: pytest.fail("started process")
+    )
+    run_v3.main()
+    assert capsys.readouterr().out.splitlines() == [
+        "src." + " ".join(step) for step in plan("data set.zip")
+    ]
+    assert not list(tmp_path.iterdir())
+
+
+def test_partial_baseline_lists_missing_files(tmp_path, monkeypatch, capsys):
+    from src import run_v3
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(run_v3.sys, "argv", ["runner"])
+    model = tmp_path / "artifacts/v2/model.joblib"
+    model.parent.mkdir(parents=True)
+    model.touch()
+    with pytest.raises(SystemExit) as stopped:
+        run_v3.main()
+    assert stopped.value.code == 2
+    err = capsys.readouterr().err
+    assert "split.npz" in err and "features.parquet" in err
+    assert "model.joblib" not in err
