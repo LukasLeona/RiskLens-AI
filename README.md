@@ -152,6 +152,17 @@ python -m pip install -r requirements.txt
 python -m streamlit run dashboard.py
 ```
 
+### Preview the training steps
+
+Run either command before training to list the stages in execution order. Preview mode works offline and requires only Python.
+
+```bash
+python -m src.run_v3 --dry-run
+python -m src.run_v3 home.zip --from-scratch --dry-run
+```
+
+The shorter training path checks for the v2 model, split, feature arrays, schema, base Parquet file and comparison report before building new features. If any are missing, the runner lists them together. Use `--from-scratch` to rebuild the prerequisites.
+
 For a fresh run, check the [Kaggle terms](https://www.kaggle.com/datasets/rakeshnereduapalli/home-credit-default-risk) and allow several GB of disk space. Run the following from the checkout root after installing dependencies. It obtains the pinned archive if absent and trains all versions sequentially.
 
 ```bash
@@ -173,4 +184,3 @@ Open the [API docs](http://127.0.0.1:8000/docs). Use `GET /feature-contract` for
 To verify the response, add `baseline_log_odds`, the eight signed contributions and `remaining_log_odds`. Their sum equals `raw_log_odds`. Apply the returned calibration slope and intercept to that margin, then the logistic function, to recover the probability.
 
 Alternatively run `docker compose up --build` for the [dashboard](http://localhost:8501) and API. The API requires a locally trained artifact for scoring. CI exercises the dashboard and metrics without downloading data. For the notebooks install JupyterLab separately and select the same Python environment. To inspect tracked runs use the MLflow UI with backend URI `sqlite:///artifacts/experiments.db` in a full MLflow installation.
-
