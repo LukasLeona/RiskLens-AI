@@ -36,7 +36,16 @@ def main():
         action="store_true",
         help="Also train v1 and v2 in a clean checkout",
     )
+    cli.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print the ordered stages without downloading data or fitting models",
+    )
     args = cli.parse_args()
+    if args.dry_run:
+        for stage in plan(args.archive, args.from_scratch):
+            print("src." + stage[0], *stage[1:])
+        return
     if not args.from_scratch and not Path("artifacts/v2/model.joblib").exists():
         cli.error(
             "Missing v2 baseline. Add --from-scratch to train all three versions."
