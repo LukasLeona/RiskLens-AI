@@ -43,8 +43,8 @@ def offer_context(x, fit):
         (["credit"], "term"),
         (["premium"], "term"),
     ]:
-        ref = a.iloc[fit].groupby(keys)[value].agg(["size", "median"])
-        typical = a[keys].join(ref[ref["size"] >= 30], on=keys)["median"].to_numpy()
+        ref = a.iloc[fit].groupby(keys)[value].agg(["count", "median"])
+        typical = a[keys].join(ref[ref["count"] >= 30], on=keys)["median"].to_numpy()
         out["offer_relative_" + value + "_by_" + keys[0]] = ratio(
             a[value].to_numpy(), typical
         )
