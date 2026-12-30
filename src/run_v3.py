@@ -28,6 +28,20 @@ def plan(archive, from_scratch=False):
     yield ("evaluate_v3",)
 
 
+def missing_inputs():
+    required = [
+        "artifacts/features.parquet",
+        "artifacts/v2/model.joblib",
+        "artifacts/v2/split.npz",
+        "artifacts/v2/columns.json",
+        "artifacts/v2/features.npy",
+        "artifacts/v2/applications_v2.npy",
+        "artifacts/v2/history_v2.npy",
+        "reports/upgrade.json",
+    ]
+    return [name for name in required if not Path(name).is_file()]
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("archive", nargs="?", default="home.zip")
@@ -46,9 +60,11 @@ def main():
         for stage in plan(args.archive, args.from_scratch):
             print("src." + stage[0], *stage[1:])
         return
-    if not args.from_scratch and not Path("artifacts/v2/model.joblib").exists():
+    if not args.from_scratch and (missing := missing_inputs()):
         cli.error(
-            "Missing v2 baseline. Add --from-scratch to train all three versions."
+            "Missing v2 inputs: "
+            + ", ".join(missing)
+            + ". Add --from-scratch to train all three versions."
         )
     for module, *values in plan(args.archive, args.from_scratch):
         print("Running", module, *values, flush=True)
